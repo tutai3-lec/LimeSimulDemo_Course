@@ -1,0 +1,513 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <world name="building_editor_world">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"></plugin>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"></plugin>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"></plugin>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_0">
+      <static>true</static>
+      <pose>-9.0500 -2.0072 0.5000 0 0 -1.567485</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>6.0400 0.1000 1.0000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>6.0400 0.1000 1.0000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_1">
+      <static>true</static>
+      <pose>-5.5500 1.0128 0.5000 0 0 0.000000</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>7.0200 0.1000 1.0000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>7.0200 0.1000 1.0000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_2">
+      <static>true</static>
+      <pose>-2.0300 -0.9672 0.5000 0 0 -1.565746</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>3.9601 0.1000 1.0000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>3.9601 0.1000 1.0000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_3">
+      <static>true</static>
+      <pose>-5.5300 -5.0172 0.5000 0 0 0.002849</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>7.0200 0.1000 1.0000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>7.0200 0.1000 1.0000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="door_0">
+      <static>true</static>
+      <pose>-2.0200 -3.9772 0.5000 0 0 -1.570796</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.0600 0.1000 1.0000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.0600 0.1000 1.0000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.55 0.25 1</ambient>
+            <diffuse>0.8 0.55 0.25 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="obj_0_NormalBed">
+      <static>true</static>
+      <pose>-7.9000 0.3328 0.0000 0 0 0.000000</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///root/practice_ws/objects/OpenRobotics_NormalBed/meshes/bed.obj</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="obj_1_Sofa">
+      <static>true</static>
+      <pose>-5.9400 -3.3872 0.0001 0 0 4.709936</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///root/practice_ws/objects/OpenRobotics_Sofa/meshes/Sofa.obj</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="obj_2_TrashBin">
+      <static>true</static>
+      <pose>-3.5800 0.7328 0.0005 0 0 4.694936</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///root/practice_ws/objects/OpenRobotics_TrashBin/meshes/TrashBin.obj</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="obj_3_TrashBin">
+      <static>true</static>
+      <pose>-3.1600 0.6928 0.0005 0 0 4.694936</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///root/practice_ws/objects/OpenRobotics_TrashBin/meshes/TrashBin.obj</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="obj_4_TVStand">
+      <static>true</static>
+      <pose>-8.7400 -3.4059 0.0000 0 0 4.712389</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///root/practice_ws/objects/OpenRobotics_TVStand/meshes/TVStand.obj</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="obj_5_Casual_female">
+      <static>true</static>
+      <pose>-7.9193 0.3331 0.6450 0 0 4.712389</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///root/practice_ws/objects/OpenRobotics_Casual_female/meshes/casual_female.dae</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="obj_6_ColBumper">
+      <static>true</static>
+      <pose>-5.0886 0.2776 -0.0491 0 0 4.712389</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///root/practice_ws/objects/OpenRobotics_ColBumper/meshes/ColBumper.obj</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="obj_7_BlueBox">
+      <pose>-6.3670 -1.3992 0.0000 0 0 4.712389</pose>
+      <link name="box">
+        <pose>0 0 0.02 0 0 0</pose>
+        <inertial>
+          <mass>0.03</mass>
+          <inertia>
+            <ixx>8.0e-06</ixx>
+            <iyy>8.0e-06</iyy>
+            <izz>8.0e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.04 0.04 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 1 1</ambient>
+            <diffuse>0 0 1 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.04 0.04 0.04</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="obj_8_GreenBox">
+      <pose>-5.2761 -1.5427 0.0000 0 0 4.712389</pose>
+      <link name="box">
+        <pose>0 0 0.02 0 0 0</pose>
+        <inertial>
+          <mass>0.03</mass>
+          <inertia>
+            <ixx>8.0e-06</ixx>
+            <iyy>8.0e-06</iyy>
+            <izz>8.0e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.04 0.04 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.04 0.04 0.04</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="obj_9_BlueBox">
+      <pose>-7.1130 -0.9865 0.0000 0 0 4.712389</pose>
+      <link name="box">
+        <pose>0 0 0.02 0 0 0</pose>
+        <inertial>
+          <mass>0.03</mass>
+          <inertia>
+            <ixx>8.0e-06</ixx>
+            <iyy>8.0e-06</iyy>
+            <izz>8.0e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.04 0.04 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 1 1</ambient>
+            <diffuse>0 0 1 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.04 0.04 0.04</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="obj_10_RedBox">
+      <pose>-4.5793 -3.1405 0.0000 0 0 4.712389</pose>
+      <link name="box">
+        <pose>0 0 0.02 0 0 0</pose>
+        <inertial>
+          <mass>0.03</mass>
+          <inertia>
+            <ixx>8.0e-06</ixx>
+            <iyy>8.0e-06</iyy>
+            <izz>8.0e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.04 0.04 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.04 0.04 0.04</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="obj_11_RedBox">
+      <pose>-4.1308 -2.8233 0.0000 0 0 4.712389</pose>
+      <link name="box">
+        <pose>0 0 0.02 0 0 0</pose>
+        <inertial>
+          <mass>0.03</mass>
+          <inertia>
+            <ixx>8.0e-06</ixx>
+            <iyy>8.0e-06</iyy>
+            <izz>8.0e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.04 0.04 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.04 0.04 0.04</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="obj_12_RecTable">
+      <static>true</static>
+      <pose>-7.4560 -3.3702 0.0000 0 0 4.712389</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///root/practice_ws/objects/OpenRobotics_RecTable/meshes/RecTable.obj</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="obj_13_RedBox">
+      <pose>-3.7492 -2.4548 0.0000 0 0 4.712389</pose>
+      <link name="box">
+        <pose>0 0 0.02 0 0 0</pose>
+        <inertial>
+          <mass>0.03</mass>
+          <inertia>
+            <ixx>8.0e-06</ixx>
+            <iyy>8.0e-06</iyy>
+            <izz>8.0e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.04 0.04 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.04 0.04 0.04</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="obj_14_Gazebo_flag">
+      <static>true</static>
+      <pose>-3.6419 -0.8606 0.0000 0 0 4.712389</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///root/practice_ws/objects/OpenRobotics_Gazebo_flag/meshes/flag1cr.dae</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+  </world>
+  <!-- building_editor_state:v1 eyJ2ZXJzaW9uIjoxLCJzZXR0aW5ncyI6eyJncmlkU2l6ZSI6IjEiLCJ3YWxsVGhpY2tuZXNzIjoiMC4xIiwid2FsbEhlaWdodCI6IjEuMCIsImRvb3JIZWlnaHQiOiIxLjAifSwid2FsbHMiOlt7IngxIjotOS4wNiwieTEiOjEuMDEyODEyNSwieDIiOi05LjA0LCJ5MiI6LTUuMDI3MTg3NSwidGhpY2tuZXNzIjowLjF9LHsieDEiOi05LjA2LCJ5MSI6MS4wMTI4MTI1LCJ4MiI6LTIuMDQsInkyIjoxLjAxMjgxMjUsInRoaWNrbmVzcyI6MC4xfSx7IngxIjotMi4wNCwieTEiOjEuMDEyODEyNSwieDIiOi0yLjAyLCJ5MiI6LTIuOTQ3MTg3NSwidGhpY2tuZXNzIjowLjF9LHsieDEiOi05LjA0LCJ5MSI6LTUuMDI3MTg3NSwieDIiOi0yLjAyLCJ5MiI6LTUuMDA3MTg3NSwidGhpY2tuZXNzIjowLjF9XSwiZG9vcnMiOlt7IngxIjotMi4wMiwieTEiOi0yLjk0NzE4NzUsIngyIjotMi4wMiwieTIiOi01LjAwNzE4NzUsInRoaWNrbmVzcyI6MC4xfV0sIm9iamVjdHMiOlt7ImlkIjoxLCJvd25lciI6Ik9wZW5Sb2JvdGljcyIsIm5hbWUiOiJOb3JtYWxCZWQiLCJ4IjotNy45LCJ5IjowLjMzMjgxMjUsInoiOjAsInlhdyI6MCwibWVzaFBhdGgiOiIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19Ob3JtYWxCZWQvbWVzaGVzL2JlZC5vYmoiLCJtZXNoVXJsIjoiL29iamVjdHMvT3BlblJvYm90aWNzX05vcm1hbEJlZC9tZXNoZXMvYmVkLm9iaiIsIm10bFVybCI6Ii9vYmplY3RzL09wZW5Sb2JvdGljc19Ob3JtYWxCZWQvbWVzaGVzL2JlZC5tdGwiLCJ0ZXh0dXJlUGF0aHMiOlsiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfTm9ybWFsQmVkL21lc2hlcy9iZWQucG5nIl0sInRleHR1cmVVcmxzIjpbIi9vYmplY3RzL09wZW5Sb2JvdGljc19Ob3JtYWxCZWQvbWVzaGVzL2JlZC5wbmciXSwiZm9vdHByaW50Ijp7IndpZHRoIjoyLjAxNjY1NywiZGVwdGgiOjEuMDM1MTkyLCJoZWlnaHQiOjAuNjQ1LCJ6X29mZnNldCI6MH0sImJhc2VDb2xvciI6bnVsbCwic2NhbGUiOlsxLDEsMV0sImxvY2FsIjpudWxsfSx7ImlkIjoyLCJvd25lciI6Ik9wZW5Sb2JvdGljcyIsIm5hbWUiOiJTb2ZhIiwieCI6LTUuOTQsInkiOi0zLjM4NzE4NzUsInoiOjAsInlhdyI6NC43MDk5MzU2ODcyNjg3LCJtZXNoUGF0aCI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvT3BlblJvYm90aWNzX1NvZmEvbWVzaGVzL1NvZmEub2JqIiwibWVzaFVybCI6Ii9vYmplY3RzL09wZW5Sb2JvdGljc19Tb2ZhL21lc2hlcy9Tb2ZhLm9iaiIsIm10bFVybCI6Ii9vYmplY3RzL09wZW5Sb2JvdGljc19Tb2ZhL21lc2hlcy9Tb2ZhLm10bCIsInRleHR1cmVQYXRocyI6WyIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19Tb2ZhL21lc2hlcy9Tb2ZhRGlmZnVzZS5wbmciXSwidGV4dHVyZVVybHMiOlsiL29iamVjdHMvT3BlblJvYm90aWNzX1NvZmEvbWVzaGVzL1NvZmFEaWZmdXNlLnBuZyJdLCJmb290cHJpbnQiOnsid2lkdGgiOjEuOCwiZGVwdGgiOjEuMDQzNTMsImhlaWdodCI6MC45NDI3MzMsInpfb2Zmc2V0IjowLjAwMDEyfSwiYmFzZUNvbG9yIjpudWxsLCJzY2FsZSI6WzEsMSwxXSwibG9jYWwiOm51bGx9LHsiaWQiOjMsIm93bmVyIjoiT3BlblJvYm90aWNzIiwibmFtZSI6IlRyYXNoQmluIiwieCI6LTMuNTgsInkiOjAuNzMyODEyNTAwMDAwMDAwMSwieiI6MCwieWF3Ijo0LjY5NDkzNTY4Nzg2NDc0NywibWVzaFBhdGgiOiIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19UcmFzaEJpbi9tZXNoZXMvVHJhc2hCaW4ub2JqIiwibWVzaFVybCI6Ii9vYmplY3RzL09wZW5Sb2JvdGljc19UcmFzaEJpbi9tZXNoZXMvVHJhc2hCaW4ub2JqIiwibXRsVXJsIjoiL29iamVjdHMvT3BlblJvYm90aWNzX1RyYXNoQmluL21lc2hlcy9UcmFzaEJpbi5tdGwiLCJ0ZXh0dXJlUGF0aHMiOlsiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfVHJhc2hCaW4vbWVzaGVzL1RyYXNoQmluX0RpZmZ1c2UucG5nIl0sInRleHR1cmVVcmxzIjpbIi9vYmplY3RzL09wZW5Sb2JvdGljc19UcmFzaEJpbi9tZXNoZXMvVHJhc2hCaW5fRGlmZnVzZS5wbmciXSwiZm9vdHByaW50Ijp7IndpZHRoIjowLjI2NTkzNiwiZGVwdGgiOjAuMzc1NDM4LCJoZWlnaHQiOjAuNDQ2MTI2LCJ6X29mZnNldCI6MC4wMDA1fSwiYmFzZUNvbG9yIjpudWxsLCJzY2FsZSI6WzEsMSwxXSwibG9jYWwiOm51bGx9LHsiaWQiOjQsIm93bmVyIjoiT3BlblJvYm90aWNzIiwibmFtZSI6IlRyYXNoQmluIiwieCI6LTMuMTYsInkiOjAuNjkyODEyNSwieiI6MCwieWF3Ijo0LjY5NDkzNTY4Nzg2NDc0NywibWVzaFBhdGgiOiIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19UcmFzaEJpbi9tZXNoZXMvVHJhc2hCaW4ub2JqIiwibWVzaFVybCI6Ii9vYmplY3RzL09wZW5Sb2JvdGljc19UcmFzaEJpbi9tZXNoZXMvVHJhc2hCaW4ub2JqIiwibXRsVXJsIjoiL29iamVjdHMvT3BlblJvYm90aWNzX1RyYXNoQmluL21lc2hlcy9UcmFzaEJpbi5tdGwiLCJ0ZXh0dXJlUGF0aHMiOlsiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfVHJhc2hCaW4vbWVzaGVzL1RyYXNoQmluX0RpZmZ1c2UucG5nIl0sInRleHR1cmVVcmxzIjpbIi9vYmplY3RzL09wZW5Sb2JvdGljc19UcmFzaEJpbi9tZXNoZXMvVHJhc2hCaW5fRGlmZnVzZS5wbmciXSwiZm9vdHByaW50Ijp7IndpZHRoIjowLjI2NTkzNiwiZGVwdGgiOjAuMzc1NDM4LCJoZWlnaHQiOjAuNDQ2MTI2LCJ6X29mZnNldCI6MC4wMDA1fSwiYmFzZUNvbG9yIjpudWxsLCJzY2FsZSI6WzEsMSwxXSwibG9jYWwiOm51bGx9LHsiaWQiOjcsIm93bmVyIjoiT3BlblJvYm90aWNzIiwibmFtZSI6IlRWU3RhbmQiLCJ4IjotOC43NCwieSI6LTMuNDA1ODcyMzMwOTg1ODI1LCJ6IjowLCJ5YXciOjQuNzEyMzg4OTgwMzg0NjksIm1lc2hQYXRoIjoiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfVFZTdGFuZC9tZXNoZXMvVFZTdGFuZC5vYmoiLCJtZXNoVXJsIjoiL29iamVjdHMvT3BlblJvYm90aWNzX1RWU3RhbmQvbWVzaGVzL1RWU3RhbmQub2JqIiwibXRsVXJsIjoiL29iamVjdHMvT3BlblJvYm90aWNzX1RWU3RhbmQvbWVzaGVzL1RWU3RhbmQubXRsIiwidGV4dHVyZVBhdGhzIjpbIi9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvT3BlblJvYm90aWNzX1RWU3RhbmQvbWVzaGVzL1RWU3RhbmRfRGlmZnVzZS5wbmciXSwidGV4dHVyZVVybHMiOlsiL29iamVjdHMvT3BlblJvYm90aWNzX1RWU3RhbmQvbWVzaGVzL1RWU3RhbmRfRGlmZnVzZS5wbmciXSwiZm9vdHByaW50Ijp7IndpZHRoIjoxLjYsImRlcHRoIjowLjQzNzMxMiwiaGVpZ2h0IjowLjQ1MDAwMywiel9vZmZzZXQiOjAuMDAwMDAzfSwiYmFzZUNvbG9yIjpudWxsLCJzY2FsZSI6WzEsMSwxXSwibG9jYWwiOm51bGx9LHsiaWQiOjEyLCJvd25lciI6Ik9wZW5Sb2JvdGljcyIsIm5hbWUiOiJDYXN1YWwgZmVtYWxlIiwieCI6LTcuOTE5MzI4MDUzMTQyNjY5LCJ5IjowLjMzMzEzMzU2MDI1MTIzNDQsInoiOjAuNjQ1LCJ5YXciOjQuNzEyMzg4OTgwMzg0NjksIm1lc2hQYXRoIjoiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ2FzdWFsX2ZlbWFsZS9tZXNoZXMvY2FzdWFsX2ZlbWFsZS5kYWUiLCJtZXNoVXJsIjoiL29iamVjdHMvT3BlblJvYm90aWNzX0Nhc3VhbF9mZW1hbGUvbWVzaGVzL2Nhc3VhbF9mZW1hbGUuZGFlIiwibXRsVXJsIjpudWxsLCJ0ZXh0dXJlUGF0aHMiOlsiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ2FzdWFsX2ZlbWFsZS9tYXRlcmlhbHMvdGV4dHVyZXMvYnJvd25fZXllLnBuZyIsIi9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvT3BlblJvYm90aWNzX0Nhc3VhbF9mZW1hbGUvbWF0ZXJpYWxzL3RleHR1cmVzL2Nhc3VhbF9mZW1hbGUucG5nIiwiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ2FzdWFsX2ZlbWFsZS9tYXRlcmlhbHMvdGV4dHVyZXMvZXllYnJvdzAwMi5wbmciLCIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19DYXN1YWxfZmVtYWxlL21hdGVyaWFscy90ZXh0dXJlcy9leWVsYXNoZXMwMS5wbmciLCIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19DYXN1YWxfZmVtYWxlL21hdGVyaWFscy90ZXh0dXJlcy9mZW1hbGVfY2FzdWFsc3VpdDAxX2RpZmZ1c2UucG5nIiwiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ2FzdWFsX2ZlbWFsZS9tYXRlcmlhbHMvdGV4dHVyZXMvZmVtYWxlX2Nhc3VhbHN1aXQwMV9ub3JtYWwucG5nIiwiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ2FzdWFsX2ZlbWFsZS9tYXRlcmlhbHMvdGV4dHVyZXMvZmVtYWxlX2Nhc3VhbHN1aXQwMl9kaWZmdXNlLnBuZyIsIi9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvT3BlblJvYm90aWNzX0Nhc3VhbF9mZW1hbGUvbWF0ZXJpYWxzL3RleHR1cmVzL2ZlbWFsZV9jYXN1YWxzdWl0MDJfbm9ybWFsLnBuZyIsIi9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvT3BlblJvYm90aWNzX0Nhc3VhbF9mZW1hbGUvbWF0ZXJpYWxzL3RleHR1cmVzL3Bvbnl0YWlsMDFfZGlmZnVzZS5wbmciLCIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19DYXN1YWxfZmVtYWxlL21hdGVyaWFscy90ZXh0dXJlcy9zaG9lczA1X2RpZmZ1c2UucG5nIiwiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ2FzdWFsX2ZlbWFsZS9tYXRlcmlhbHMvdGV4dHVyZXMvdG9uZ3VlMDFfZGlmZnVzZS5wbmciLCIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19DYXN1YWxfZmVtYWxlL21hdGVyaWFscy90ZXh0dXJlcy95b3VuZ19saWdodHNraW5uZWRfZmVtYWxlX2RpZmZ1c2UucG5nIl0sInRleHR1cmVVcmxzIjpbIi9vYmplY3RzL09wZW5Sb2JvdGljc19DYXN1YWxfZmVtYWxlL21hdGVyaWFscy90ZXh0dXJlcy9icm93bl9leWUucG5nIiwiL29iamVjdHMvT3BlblJvYm90aWNzX0Nhc3VhbF9mZW1hbGUvbWF0ZXJpYWxzL3RleHR1cmVzL2Nhc3VhbF9mZW1hbGUucG5nIiwiL29iamVjdHMvT3BlblJvYm90aWNzX0Nhc3VhbF9mZW1hbGUvbWF0ZXJpYWxzL3RleHR1cmVzL2V5ZWJyb3cwMDIucG5nIiwiL29iamVjdHMvT3BlblJvYm90aWNzX0Nhc3VhbF9mZW1hbGUvbWF0ZXJpYWxzL3RleHR1cmVzL2V5ZWxhc2hlczAxLnBuZyIsIi9vYmplY3RzL09wZW5Sb2JvdGljc19DYXN1YWxfZmVtYWxlL21hdGVyaWFscy90ZXh0dXJlcy9mZW1hbGVfY2FzdWFsc3VpdDAxX2RpZmZ1c2UucG5nIiwiL29iamVjdHMvT3BlblJvYm90aWNzX0Nhc3VhbF9mZW1hbGUvbWF0ZXJpYWxzL3RleHR1cmVzL2ZlbWFsZV9jYXN1YWxzdWl0MDFfbm9ybWFsLnBuZyIsIi9vYmplY3RzL09wZW5Sb2JvdGljc19DYXN1YWxfZmVtYWxlL21hdGVyaWFscy90ZXh0dXJlcy9mZW1hbGVfY2FzdWFsc3VpdDAyX2RpZmZ1c2UucG5nIiwiL29iamVjdHMvT3BlblJvYm90aWNzX0Nhc3VhbF9mZW1hbGUvbWF0ZXJpYWxzL3RleHR1cmVzL2ZlbWFsZV9jYXN1YWxzdWl0MDJfbm9ybWFsLnBuZyIsIi9vYmplY3RzL09wZW5Sb2JvdGljc19DYXN1YWxfZmVtYWxlL21hdGVyaWFscy90ZXh0dXJlcy9wb255dGFpbDAxX2RpZmZ1c2UucG5nIiwiL29iamVjdHMvT3BlblJvYm90aWNzX0Nhc3VhbF9mZW1hbGUvbWF0ZXJpYWxzL3RleHR1cmVzL3Nob2VzMDVfZGlmZnVzZS5wbmciLCIvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ2FzdWFsX2ZlbWFsZS9tYXRlcmlhbHMvdGV4dHVyZXMvdG9uZ3VlMDFfZGlmZnVzZS5wbmciLCIvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ2FzdWFsX2ZlbWFsZS9tYXRlcmlhbHMvdGV4dHVyZXMveW91bmdfbGlnaHRza2lubmVkX2ZlbWFsZV9kaWZmdXNlLnBuZyJdLCJmb290cHJpbnQiOnsid2lkdGgiOjAuNjA5OTAwMSwiZGVwdGgiOjEuNjY1OTAwMTAwMDAwMDAxNX0sImJhc2VDb2xvciI6bnVsbCwic2NhbGUiOlsxLDEsMV0sImxvY2FsIjpudWxsfSx7ImlkIjoxMywib3duZXIiOiJPcGVuUm9ib3RpY3MiLCJuYW1lIjoiQ29sQnVtcGVyIiwieCI6LTUuMDg4NjQxODQ4MzA5Nzk3LCJ5IjowLjI3NzYyOTkwOTE3NjA4MDEsInoiOjAsInlhdyI6NC43MTIzODg5ODAzODQ2OSwibWVzaFBhdGgiOiIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19Db2xCdW1wZXIvbWVzaGVzL0NvbEJ1bXBlci5vYmoiLCJtZXNoVXJsIjoiL29iamVjdHMvT3BlblJvYm90aWNzX0NvbEJ1bXBlci9tZXNoZXMvQ29sQnVtcGVyLm9iaiIsIm10bFVybCI6Ii9vYmplY3RzL09wZW5Sb2JvdGljc19Db2xCdW1wZXIvbWVzaGVzL0NvbEJ1bXBlci5tdGwiLCJ0ZXh0dXJlUGF0aHMiOlsiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ29sQnVtcGVyL21lc2hlcy90ZXh0dXJlLnBuZyJdLCJ0ZXh0dXJlVXJscyI6WyIvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ29sQnVtcGVyL21lc2hlcy90ZXh0dXJlLnBuZyJdLCJmb290cHJpbnQiOnsid2lkdGgiOjEsImRlcHRoIjowLjAxLCJoZWlnaHQiOjAuMTUwOTQ5LCJ6X29mZnNldCI6LTAuMDQ5MDUxfSwiYmFzZUNvbG9yIjpudWxsLCJzY2FsZSI6WzEsMSwxXSwibG9jYWwiOm51bGx9LHsiaWQiOjE1LCJvd25lciI6ImxvY2FsIiwibmFtZSI6IkJsdWVCb3giLCJ4IjotNi4zNjcwNDAwOTg4NzU3MjEsInkiOi0xLjM5OTIzNjAyNjg4MTk1NTcsInoiOjAsInlhdyI6NC43MTIzODg5ODAzODQ2OSwibWVzaFBhdGgiOm51bGwsIm1lc2hVcmwiOm51bGwsIm10bFVybCI6bnVsbCwidGV4dHVyZVBhdGhzIjpbXSwidGV4dHVyZVVybHMiOltdLCJmb290cHJpbnQiOnsid2lkdGgiOjAuMDQsImRlcHRoIjowLjA0LCJoZWlnaHQiOjAuMDQsInpfb2Zmc2V0IjowfSwiYmFzZUNvbG9yIjpbMCwwLDFdLCJzY2FsZSI6WzEsMSwxXSwibG9jYWwiOnsiZGlyIjoiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9CbHVlQm94Iiwic2hhcGVzIjpbeyJ0eXBlIjoiYm94Iiwic2l6ZSI6WzAuMDQsMC4wNCwwLjA0XSwicG9zIjpbMCwwLDAuMDJdLCJjb2xvciI6WzAsMCwxXX1dLCJtYXNzIjowLjAzLCJzZGZfaW5uZXIiOiI8bGluayBuYW1lPVwiYm94XCI+XG4gIDxwb3NlPjAgMCAwLjAyIDAgMCAwPC9wb3NlPlxuICA8aW5lcnRpYWw+XG4gICAgPG1hc3M+MC4wMzwvbWFzcz5cbiAgICA8aW5lcnRpYT5cbiAgICAgIDxpeHg+OC4wZS0wNjwvaXh4PlxuICAgICAgPGl5eT44LjBlLTA2PC9peXk+XG4gICAgICA8aXp6PjguMGUtMDY8L2l6ej5cbiAgICAgIDxpeHk+MDwvaXh5PlxuICAgICAgPGl4ej4wPC9peHo+XG4gICAgICA8aXl6PjA8L2l5ej5cbiAgICA8L2luZXJ0aWE+XG4gIDwvaW5lcnRpYWw+XG4gIDx2aXN1YWwgbmFtZT1cInZpc3VhbFwiPlxuICAgIDxnZW9tZXRyeT5cbiAgICAgIDxib3g+XG4gICAgICAgIDxzaXplPjAuMDQgMC4wNCAwLjA0PC9zaXplPlxuICAgICAgPC9ib3g+XG4gICAgPC9nZW9tZXRyeT5cbiAgICA8bWF0ZXJpYWw+XG4gICAgICA8YW1iaWVudD4wIDAgMSAxPC9hbWJpZW50PlxuICAgICAgPGRpZmZ1c2U+MCAwIDEgMTwvZGlmZnVzZT5cbiAgICA8L21hdGVyaWFsPlxuICA8L3Zpc3VhbD5cbiAgPGNvbGxpc2lvbiBuYW1lPVwiY29sbGlzaW9uXCI+XG4gICAgPGdlb21ldHJ5PlxuICAgICAgPGJveD5cbiAgICAgICAgPHNpemU+MC4wNCAwLjA0IDAuMDQ8L3NpemU+XG4gICAgICA8L2JveD5cbiAgICA8L2dlb21ldHJ5PlxuICA8L2NvbGxpc2lvbj5cbjwvbGluaz4iLCJzZGZfel9vZmZzZXQiOjAsInByb3RvX3BhdGgiOiIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL0JsdWVCb3gvQmx1ZUJveC5wcm90byIsInByb3RvX25hbWUiOiJCbHVlQm94IiwicHJvdG9fZmllbGRzIjpbInRyYW5zbGF0aW9uIiwicm90YXRpb24iLCJuYW1lIl0sInByb3RvX3pfb2Zmc2V0IjowfX0seyJpZCI6MTcsIm93bmVyIjoibG9jYWwiLCJuYW1lIjoiR3JlZW5Cb3giLCJ4IjotNS4yNzYwNTQxMzI3OTg0NDgsInkiOi0xLjU0MjcxMzk5NDU1NTc3MSwieiI6MCwieWF3Ijo0LjcxMjM4ODk4MDM4NDY5LCJtZXNoUGF0aCI6bnVsbCwibWVzaFVybCI6bnVsbCwibXRsVXJsIjpudWxsLCJ0ZXh0dXJlUGF0aHMiOltdLCJ0ZXh0dXJlVXJscyI6W10sImZvb3RwcmludCI6eyJ3aWR0aCI6MC4wNCwiZGVwdGgiOjAuMDQsImhlaWdodCI6MC4wNCwiel9vZmZzZXQiOjB9LCJiYXNlQ29sb3IiOlswLDEsMF0sInNjYWxlIjpbMSwxLDFdLCJsb2NhbCI6eyJkaXIiOiIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL0dyZWVuQm94Iiwic2hhcGVzIjpbeyJ0eXBlIjoiYm94Iiwic2l6ZSI6WzAuMDQsMC4wNCwwLjA0XSwicG9zIjpbMCwwLDAuMDJdLCJjb2xvciI6WzAsMSwwXX1dLCJtYXNzIjowLjAzLCJzZGZfaW5uZXIiOiI8bGluayBuYW1lPVwiYm94XCI+XG4gIDxwb3NlPjAgMCAwLjAyIDAgMCAwPC9wb3NlPlxuICA8aW5lcnRpYWw+XG4gICAgPG1hc3M+MC4wMzwvbWFzcz5cbiAgICA8aW5lcnRpYT5cbiAgICAgIDxpeHg+OC4wZS0wNjwvaXh4PlxuICAgICAgPGl5eT44LjBlLTA2PC9peXk+XG4gICAgICA8aXp6PjguMGUtMDY8L2l6ej5cbiAgICAgIDxpeHk+MDwvaXh5PlxuICAgICAgPGl4ej4wPC9peHo+XG4gICAgICA8aXl6PjA8L2l5ej5cbiAgICA8L2luZXJ0aWE+XG4gIDwvaW5lcnRpYWw+XG4gIDx2aXN1YWwgbmFtZT1cInZpc3VhbFwiPlxuICAgIDxnZW9tZXRyeT5cbiAgICAgIDxib3g+XG4gICAgICAgIDxzaXplPjAuMDQgMC4wNCAwLjA0PC9zaXplPlxuICAgICAgPC9ib3g+XG4gICAgPC9nZW9tZXRyeT5cbiAgICA8bWF0ZXJpYWw+XG4gICAgICA8YW1iaWVudD4wIDEgMCAxPC9hbWJpZW50PlxuICAgICAgPGRpZmZ1c2U+MCAxIDAgMTwvZGlmZnVzZT5cbiAgICA8L21hdGVyaWFsPlxuICA8L3Zpc3VhbD5cbiAgPGNvbGxpc2lvbiBuYW1lPVwiY29sbGlzaW9uXCI+XG4gICAgPGdlb21ldHJ5PlxuICAgICAgPGJveD5cbiAgICAgICAgPHNpemU+MC4wNCAwLjA0IDAuMDQ8L3NpemU+XG4gICAgICA8L2JveD5cbiAgICA8L2dlb21ldHJ5PlxuICA8L2NvbGxpc2lvbj5cbjwvbGluaz4iLCJzZGZfel9vZmZzZXQiOjAsInByb3RvX3BhdGgiOiIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL0dyZWVuQm94L0dyZWVuQm94LnByb3RvIiwicHJvdG9fbmFtZSI6IkdyZWVuQm94IiwicHJvdG9fZmllbGRzIjpbInRyYW5zbGF0aW9uIiwicm90YXRpb24iLCJuYW1lIl0sInByb3RvX3pfb2Zmc2V0IjowfX0seyJpZCI6MjIsIm93bmVyIjoibG9jYWwiLCJuYW1lIjoiQmx1ZUJveCIsIngiOi03LjExMjk5NDE5NTI3ODg5LCJ5IjotMC45ODY0NTc0OTY3NjIzOTc2LCJ6IjowLCJ5YXciOjQuNzEyMzg4OTgwMzg0NjksIm1lc2hQYXRoIjpudWxsLCJtZXNoVXJsIjpudWxsLCJtdGxVcmwiOm51bGwsInRleHR1cmVQYXRocyI6W10sInRleHR1cmVVcmxzIjpbXSwiZm9vdHByaW50Ijp7IndpZHRoIjowLjA0LCJkZXB0aCI6MC4wNCwiaGVpZ2h0IjowLjA0LCJ6X29mZnNldCI6MH0sImJhc2VDb2xvciI6WzAsMCwxXSwic2NhbGUiOlsxLDEsMV0sImxvY2FsIjp7ImRpciI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvQmx1ZUJveCIsInNoYXBlcyI6W3sidHlwZSI6ImJveCIsInNpemUiOlswLjA0LDAuMDQsMC4wNF0sInBvcyI6WzAsMCwwLjAyXSwiY29sb3IiOlswLDAsMV19XSwibWFzcyI6MC4wMywic2RmX2lubmVyIjoiPGxpbmsgbmFtZT1cImJveFwiPlxuICA8cG9zZT4wIDAgMC4wMiAwIDAgMDwvcG9zZT5cbiAgPGluZXJ0aWFsPlxuICAgIDxtYXNzPjAuMDM8L21hc3M+XG4gICAgPGluZXJ0aWE+XG4gICAgICA8aXh4PjguMGUtMDY8L2l4eD5cbiAgICAgIDxpeXk+OC4wZS0wNjwvaXl5PlxuICAgICAgPGl6ej44LjBlLTA2PC9peno+XG4gICAgICA8aXh5PjA8L2l4eT5cbiAgICAgIDxpeHo+MDwvaXh6PlxuICAgICAgPGl5ej4wPC9peXo+XG4gICAgPC9pbmVydGlhPlxuICA8L2luZXJ0aWFsPlxuICA8dmlzdWFsIG5hbWU9XCJ2aXN1YWxcIj5cbiAgICA8Z2VvbWV0cnk+XG4gICAgICA8Ym94PlxuICAgICAgICA8c2l6ZT4wLjA0IDAuMDQgMC4wNDwvc2l6ZT5cbiAgICAgIDwvYm94PlxuICAgIDwvZ2VvbWV0cnk+XG4gICAgPG1hdGVyaWFsPlxuICAgICAgPGFtYmllbnQ+MCAwIDEgMTwvYW1iaWVudD5cbiAgICAgIDxkaWZmdXNlPjAgMCAxIDE8L2RpZmZ1c2U+XG4gICAgPC9tYXRlcmlhbD5cbiAgPC92aXN1YWw+XG4gIDxjb2xsaXNpb24gbmFtZT1cImNvbGxpc2lvblwiPlxuICAgIDxnZW9tZXRyeT5cbiAgICAgIDxib3g+XG4gICAgICAgIDxzaXplPjAuMDQgMC4wNCAwLjA0PC9zaXplPlxuICAgICAgPC9ib3g+XG4gICAgPC9nZW9tZXRyeT5cbiAgPC9jb2xsaXNpb24+XG48L2xpbms+Iiwic2RmX3pfb2Zmc2V0IjowLCJwcm90b19wYXRoIjoiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9CbHVlQm94L0JsdWVCb3gucHJvdG8iLCJwcm90b19uYW1lIjoiQmx1ZUJveCIsInByb3RvX2ZpZWxkcyI6WyJ0cmFuc2xhdGlvbiIsInJvdGF0aW9uIiwibmFtZSJdLCJwcm90b196X29mZnNldCI6MH19LHsiaWQiOjI3LCJvd25lciI6ImxvY2FsIiwibmFtZSI6IlJlZEJveCIsIngiOi00LjU3OTI5MDYzMTIxOTUsInkiOi0zLjE0MDQ4NjcwMzg4Mjc1NjYsInoiOjAsInlhdyI6NC43MTIzODg5ODAzODQ2OSwibWVzaFBhdGgiOm51bGwsIm1lc2hVcmwiOm51bGwsIm10bFVybCI6bnVsbCwidGV4dHVyZVBhdGhzIjpbXSwidGV4dHVyZVVybHMiOltdLCJmb290cHJpbnQiOnsid2lkdGgiOjAuMDQsImRlcHRoIjowLjA0LCJoZWlnaHQiOjAuMDQsInpfb2Zmc2V0IjowfSwiYmFzZUNvbG9yIjpbMSwwLDBdLCJzY2FsZSI6WzEsMSwxXSwibG9jYWwiOnsiZGlyIjoiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9SZWRCb3giLCJzaGFwZXMiOlt7InR5cGUiOiJib3giLCJzaXplIjpbMC4wNCwwLjA0LDAuMDRdLCJwb3MiOlswLDAsMC4wMl0sImNvbG9yIjpbMSwwLDBdfV0sIm1hc3MiOjAuMDMsInNkZl9pbm5lciI6IjxsaW5rIG5hbWU9XCJib3hcIj5cbiAgPHBvc2U+MCAwIDAuMDIgMCAwIDA8L3Bvc2U+XG4gIDxpbmVydGlhbD5cbiAgICA8bWFzcz4wLjAzPC9tYXNzPlxuICAgIDxpbmVydGlhPlxuICAgICAgPGl4eD44LjBlLTA2PC9peHg+XG4gICAgICA8aXl5PjguMGUtMDY8L2l5eT5cbiAgICAgIDxpeno+OC4wZS0wNjwvaXp6PlxuICAgICAgPGl4eT4wPC9peHk+XG4gICAgICA8aXh6PjA8L2l4ej5cbiAgICAgIDxpeXo+MDwvaXl6PlxuICAgIDwvaW5lcnRpYT5cbiAgPC9pbmVydGlhbD5cbiAgPHZpc3VhbCBuYW1lPVwidmlzdWFsXCI+XG4gICAgPGdlb21ldHJ5PlxuICAgICAgPGJveD5cbiAgICAgICAgPHNpemU+MC4wNCAwLjA0IDAuMDQ8L3NpemU+XG4gICAgICA8L2JveD5cbiAgICA8L2dlb21ldHJ5PlxuICAgIDxtYXRlcmlhbD5cbiAgICAgIDxhbWJpZW50PjEgMCAwIDE8L2FtYmllbnQ+XG4gICAgICA8ZGlmZnVzZT4xIDAgMCAxPC9kaWZmdXNlPlxuICAgIDwvbWF0ZXJpYWw+XG4gIDwvdmlzdWFsPlxuICA8Y29sbGlzaW9uIG5hbWU9XCJjb2xsaXNpb25cIj5cbiAgICA8Z2VvbWV0cnk+XG4gICAgICA8Ym94PlxuICAgICAgICA8c2l6ZT4wLjA0IDAuMDQgMC4wNDwvc2l6ZT5cbiAgICAgIDwvYm94PlxuICAgIDwvZ2VvbWV0cnk+XG4gIDwvY29sbGlzaW9uPlxuPC9saW5rPiIsInNkZl96X29mZnNldCI6MCwicHJvdG9fcGF0aCI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvUmVkQm94L1JlZEJveC5wcm90byIsInByb3RvX25hbWUiOiJSZWRCb3giLCJwcm90b19maWVsZHMiOlsidHJhbnNsYXRpb24iLCJyb3RhdGlvbiIsIm5hbWUiXSwicHJvdG9fel9vZmZzZXQiOjB9fSx7ImlkIjoyOSwib3duZXIiOiJsb2NhbCIsIm5hbWUiOiJSZWRCb3giLCJ4IjotNC4xMzA4MzcxMzU5Mjc2MTQsInkiOi0yLjgyMzI4Nzg5MDEzOTcxNTQsInoiOjAsInlhdyI6NC43MTIzODg5ODAzODQ2OSwibWVzaFBhdGgiOm51bGwsIm1lc2hVcmwiOm51bGwsIm10bFVybCI6bnVsbCwidGV4dHVyZVBhdGhzIjpbXSwidGV4dHVyZVVybHMiOltdLCJmb290cHJpbnQiOnsid2lkdGgiOjAuMDQsImRlcHRoIjowLjA0LCJoZWlnaHQiOjAuMDQsInpfb2Zmc2V0IjowfSwiYmFzZUNvbG9yIjpbMSwwLDBdLCJzY2FsZSI6WzEsMSwxXSwibG9jYWwiOnsiZGlyIjoiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9SZWRCb3giLCJzaGFwZXMiOlt7InR5cGUiOiJib3giLCJzaXplIjpbMC4wNCwwLjA0LDAuMDRdLCJwb3MiOlswLDAsMC4wMl0sImNvbG9yIjpbMSwwLDBdfV0sIm1hc3MiOjAuMDMsInNkZl9pbm5lciI6IjxsaW5rIG5hbWU9XCJib3hcIj5cbiAgPHBvc2U+MCAwIDAuMDIgMCAwIDA8L3Bvc2U+XG4gIDxpbmVydGlhbD5cbiAgICA8bWFzcz4wLjAzPC9tYXNzPlxuICAgIDxpbmVydGlhPlxuICAgICAgPGl4eD44LjBlLTA2PC9peHg+XG4gICAgICA8aXl5PjguMGUtMDY8L2l5eT5cbiAgICAgIDxpeno+OC4wZS0wNjwvaXp6PlxuICAgICAgPGl4eT4wPC9peHk+XG4gICAgICA8aXh6PjA8L2l4ej5cbiAgICAgIDxpeXo+MDwvaXl6PlxuICAgIDwvaW5lcnRpYT5cbiAgPC9pbmVydGlhbD5cbiAgPHZpc3VhbCBuYW1lPVwidmlzdWFsXCI+XG4gICAgPGdlb21ldHJ5PlxuICAgICAgPGJveD5cbiAgICAgICAgPHNpemU+MC4wNCAwLjA0IDAuMDQ8L3NpemU+XG4gICAgICA8L2JveD5cbiAgICA8L2dlb21ldHJ5PlxuICAgIDxtYXRlcmlhbD5cbiAgICAgIDxhbWJpZW50PjEgMCAwIDE8L2FtYmllbnQ+XG4gICAgICA8ZGlmZnVzZT4xIDAgMCAxPC9kaWZmdXNlPlxuICAgIDwvbWF0ZXJpYWw+XG4gIDwvdmlzdWFsPlxuICA8Y29sbGlzaW9uIG5hbWU9XCJjb2xsaXNpb25cIj5cbiAgICA8Z2VvbWV0cnk+XG4gICAgICA8Ym94PlxuICAgICAgICA8c2l6ZT4wLjA0IDAuMDQgMC4wNDwvc2l6ZT5cbiAgICAgIDwvYm94PlxuICAgIDwvZ2VvbWV0cnk+XG4gIDwvY29sbGlzaW9uPlxuPC9saW5rPiIsInNkZl96X29mZnNldCI6MCwicHJvdG9fcGF0aCI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvUmVkQm94L1JlZEJveC5wcm90byIsInByb3RvX25hbWUiOiJSZWRCb3giLCJwcm90b19maWVsZHMiOlsidHJhbnNsYXRpb24iLCJyb3RhdGlvbiIsIm5hbWUiXSwicHJvdG9fel9vZmZzZXQiOjB9fSx7ImlkIjozMSwib3duZXIiOiJPcGVuUm9ib3RpY3MiLCJuYW1lIjoiUmVjVGFibGUiLCJ4IjotNy40NTU5NTU3MzUxNjUwMSwieSI6LTMuMzcwMTgyMzk2NTkzMjM0NSwieiI6MCwieWF3Ijo0LjcxMjM4ODk4MDM4NDY5LCJtZXNoUGF0aCI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvT3BlblJvYm90aWNzX1JlY1RhYmxlL21lc2hlcy9SZWNUYWJsZS5vYmoiLCJtZXNoVXJsIjoiL29iamVjdHMvT3BlblJvYm90aWNzX1JlY1RhYmxlL21lc2hlcy9SZWNUYWJsZS5vYmoiLCJtdGxVcmwiOiIvb2JqZWN0cy9PcGVuUm9ib3RpY3NfUmVjVGFibGUvbWVzaGVzL1JlY1RhYmxlLm10bCIsInRleHR1cmVQYXRocyI6WyIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19SZWNUYWJsZS9tZXNoZXMvcmVjdGFibGUucG5nIl0sInRleHR1cmVVcmxzIjpbIi9vYmplY3RzL09wZW5Sb2JvdGljc19SZWNUYWJsZS9tZXNoZXMvcmVjdGFibGUucG5nIl0sImZvb3RwcmludCI6eyJ3aWR0aCI6MS44LCJkZXB0aCI6MSwiaGVpZ2h0IjowLjc1LCJ6X29mZnNldCI6MH0sImJhc2VDb2xvciI6bnVsbCwic2NhbGUiOlsxLDEsMV0sImxvY2FsIjpudWxsfSx7ImlkIjozMiwib3duZXIiOiJsb2NhbCIsIm5hbWUiOiJSZWRCb3giLCJ4IjotMy43NDkyMDcxMjM5Mjc0ODg0LCJ5IjotMi40NTQ3OTcyMzg1MzYyMDQsInoiOjAsInlhdyI6NC43MTIzODg5ODAzODQ2OSwibWVzaFBhdGgiOm51bGwsIm1lc2hVcmwiOm51bGwsIm10bFVybCI6bnVsbCwidGV4dHVyZVBhdGhzIjpbXSwidGV4dHVyZVVybHMiOltdLCJmb290cHJpbnQiOnsid2lkdGgiOjAuMDQsImRlcHRoIjowLjA0LCJoZWlnaHQiOjAuMDQsInpfb2Zmc2V0IjowfSwiYmFzZUNvbG9yIjpbMSwwLDBdLCJzY2FsZSI6WzEsMSwxXSwibG9jYWwiOnsiZGlyIjoiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9SZWRCb3giLCJzaGFwZXMiOlt7InR5cGUiOiJib3giLCJzaXplIjpbMC4wNCwwLjA0LDAuMDRdLCJwb3MiOlswLDAsMC4wMl0sImNvbG9yIjpbMSwwLDBdfV0sIm1hc3MiOjAuMDMsInNkZl9pbm5lciI6IjxsaW5rIG5hbWU9XCJib3hcIj5cbiAgPHBvc2U+MCAwIDAuMDIgMCAwIDA8L3Bvc2U+XG4gIDxpbmVydGlhbD5cbiAgICA8bWFzcz4wLjAzPC9tYXNzPlxuICAgIDxpbmVydGlhPlxuICAgICAgPGl4eD44LjBlLTA2PC9peHg+XG4gICAgICA8aXl5PjguMGUtMDY8L2l5eT5cbiAgICAgIDxpeno+OC4wZS0wNjwvaXp6PlxuICAgICAgPGl4eT4wPC9peHk+XG4gICAgICA8aXh6PjA8L2l4ej5cbiAgICAgIDxpeXo+MDwvaXl6PlxuICAgIDwvaW5lcnRpYT5cbiAgPC9pbmVydGlhbD5cbiAgPHZpc3VhbCBuYW1lPVwidmlzdWFsXCI+XG4gICAgPGdlb21ldHJ5PlxuICAgICAgPGJveD5cbiAgICAgICAgPHNpemU+MC4wNCAwLjA0IDAuMDQ8L3NpemU+XG4gICAgICA8L2JveD5cbiAgICA8L2dlb21ldHJ5PlxuICAgIDxtYXRlcmlhbD5cbiAgICAgIDxhbWJpZW50PjEgMCAwIDE8L2FtYmllbnQ+XG4gICAgICA8ZGlmZnVzZT4xIDAgMCAxPC9kaWZmdXNlPlxuICAgIDwvbWF0ZXJpYWw+XG4gIDwvdmlzdWFsPlxuICA8Y29sbGlzaW9uIG5hbWU9XCJjb2xsaXNpb25cIj5cbiAgICA8Z2VvbWV0cnk+XG4gICAgICA8Ym94PlxuICAgICAgICA8c2l6ZT4wLjA0IDAuMDQgMC4wNDwvc2l6ZT5cbiAgICAgIDwvYm94PlxuICAgIDwvZ2VvbWV0cnk+XG4gIDwvY29sbGlzaW9uPlxuPC9saW5rPiIsInNkZl96X29mZnNldCI6MCwicHJvdG9fcGF0aCI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvUmVkQm94L1JlZEJveC5wcm90byIsInByb3RvX25hbWUiOiJSZWRCb3giLCJwcm90b19maWVsZHMiOlsidHJhbnNsYXRpb24iLCJyb3RhdGlvbiIsIm5hbWUiXSwicHJvdG9fel9vZmZzZXQiOjB9fSx7ImlkIjozNCwib3duZXIiOiJPcGVuUm9ib3RpY3MiLCJuYW1lIjoiR2F6ZWJvIGZsYWciLCJ4IjotMy42NDE5MDU1NzgxNTI2ODIsInkiOi0wLjg2MDYwMjg0NDE2NzY1ODUsInoiOjAsInlhdyI6NC43MTIzODg5ODAzODQ2OSwibWVzaFBhdGgiOiIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19HYXplYm9fZmxhZy9tZXNoZXMvZmxhZzFjci5kYWUiLCJtZXNoVXJsIjoiL29iamVjdHMvT3BlblJvYm90aWNzX0dhemVib19mbGFnL21lc2hlcy9mbGFnMWNyLmRhZSIsIm10bFVybCI6bnVsbCwidGV4dHVyZVBhdGhzIjpbIi9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvT3BlblJvYm90aWNzX0dhemVib19mbGFnL21hdGVyaWFscy90ZXh0dXJlcy9nYXplYm8ucG5nIl0sInRleHR1cmVVcmxzIjpbIi9vYmplY3RzL09wZW5Sb2JvdGljc19HYXplYm9fZmxhZy9tYXRlcmlhbHMvdGV4dHVyZXMvZ2F6ZWJvLnBuZyJdLCJmb290cHJpbnQiOnsid2lkdGgiOjEuNTI0MDAwMTAwMDAwMDgxMSwiZGVwdGgiOjAuOTE0NDAwMDAwMDAwMTE3OX0sImJhc2VDb2xvciI6bnVsbCwic2NhbGUiOlsxLDEsMV0sImxvY2FsIjpudWxsfV0sInJvYm90UG9zZSI6bnVsbH0= -->
+</sdf>
