@@ -51,18 +51,86 @@ def d_orange(img):
     except TypeError:
         return None
 
+def d_orange(img):
+    # 画像の読み込み
+    draw_img = img.copy() # 元データを書き換えないようにコピーを作成
+    # HSVに変換（色指定はRGBよりHSVの方が扱いやすい）
+    hsv_img = cv2.cvtColor(draw_img, cv2.COLOR_BGR2HSV)
+
+    # HSV空間での抽出範囲
+    ## ボール
+    lower = np.array([4, 150, 0]) # 色相, 彩度, 明度 の下限
+    upper = np.array([8, 255, 255]) # 色相, 彩度, 明度 の上限
+
+    # 指定範囲に入る画素を抽出（白が該当部分）
+    mask = inRangeWrap(hsv_img, lower, upper)
+    
+    try:
+        x, y, s = calc_centroid(mask)
+        print(f"{s=}")
+        return x, y
+    except TypeError:
+        return None
+
 def d_red(img):
-    # d_orangeをもとに自作してください。
-    # 自作する際は、下の"pass"を消して記述すること
-    pass
+    draw_img = img.copy() # 元データを書き換えないようにコピーを作成
+    # HSVに変換（色指定はRGBよりHSVの方が扱いやすい）
+    hsv_img = cv2.cvtColor(draw_img, cv2.COLOR_BGR2HSV)
+
+    # HSV空間での抽出範囲
+    ## ボール
+    lower = np.array([170, 150, 0]) # 色相, 彩度, 明度 の下限
+    upper = np.array([10, 255, 255]) # 色相, 彩度, 明度 の上限
+
+    # 指定範囲に入る画素を抽出（白が該当部分）
+    mask = inRangeWrap(hsv_img, lower, upper)
+    
+    try:
+        x, y, s = calc_centroid(mask)
+        print(f"{s=}")
+        return x, y
+    except TypeError:
+        return None
 
 def d_blue(img):
-    # 自作する際は、下の"pass"を消して記述すること
-    pass
+    draw_img = img.copy() # 元データを書き換えないようにコピーを作成
+    # HSVに変換（色指定はRGBよりHSVの方が扱いやすい）
+    hsv_img = cv2.cvtColor(draw_img, cv2.COLOR_BGR2HSV)
+
+    # HSV空間での抽出範囲
+    ## ボール
+    lower = np.array([100, 150, 0]) # 色相, 彩度, 明度 の下限
+    upper = np.array([130, 255, 255]) # 色相, 彩度, 明度 の上限
+
+    # 指定範囲に入る画素を抽出（白が該当部分）
+    mask = inRangeWrap(hsv_img, lower, upper)
+    
+    try:
+        x, y, s = calc_centroid(mask)
+        print(f"{s=}")
+        return x, y
+    except TypeError:
+        return None
 
 def d_green(img):
-    # 自作する際は、下の"pass"を消して記述すること
-    pass
+    draw_img = img.copy() # 元データを書き換えないようにコピーを作成
+    # HSVに変換（色指定はRGBよりHSVの方が扱いやすい）
+    hsv_img = cv2.cvtColor(draw_img, cv2.COLOR_BGR2HSV)
+
+    # HSV空間での抽出範囲
+    ## ボール
+    lower = np.array([40, 150, 0]) # 色相, 彩度, 明度 の下限
+    upper = np.array([70, 255, 255]) # 色相, 彩度, 明度 の上限
+
+    # 指定範囲に入る画素を抽出（白が該当部分）
+    mask = inRangeWrap(hsv_img, lower, upper)
+    
+    try:
+        x, y, s = calc_centroid(mask)
+        print(f"{s=}")
+        return x, y
+    except TypeError:
+        return None
 
 def d_circle(img):
     # 画像読み込み
