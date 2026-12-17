@@ -1,0 +1,127 @@
+<root>
+    <BehaviorTree ID="check_green_three_spots">
+        <Sequence name="main">
+
+            <!-- ================= スポット1 ================= -->
+            <SetDetector name="set_green_spot1" func_name="my_dtcs.d_defective_spot1" id="None"/>
+            <RetryUntilSuccessful name="goto_spot1_with_interrupt" num_attempts="3">
+                <Sequence name="try_reach_spot1">
+                    <!-- 目的地をセット -->
+                    <SetDestination name="set_spot1" value="[(1.0, 0.0, 0.0)]"/>
+
+                    <!-- 移動しつつ監視：どちらか1つでも終わったら抜ける -->
+                    <Parallel name="move_and_watch_spot1" success_count="1" failure_count="1">
+                        <GoToPose name="move_to_spot1"/>
+                        <Watch name="watch_move_spot1"/>
+                    </Parallel>
+
+                    <!-- 到着したか、途中で見つけたかで分岐 -->
+                    <Fallback name="check_if_found_s1">
+                        <Sequence name="interrupt_and_pick_s1">
+                            <Watch name="confirm_green_s1"/>
+                            <GetObjFront name="get_front_s1"/>
+                            <GoToPose name="move_to_obj_s1"/>
+                            <Open name="open_s1"/>
+                            <Pick name="pick_s1"/>
+                            <ObjectLocation name="loc_s1"/>
+                            <Shift name="shift_s1" target="[0.25]"/>
+                            <Sleep name="sleep_s1" time="[3]"/>
+                            <Fit2 name="fit2_s1" distance="[0.25]"/>
+                            <Close name="close_s1"/>
+                            <PickUp name="pickup_s1"/>
+
+                            <!-- 回収場所へ運ぶ -->
+                            <SetDestination name="set_goal_s1" value="[(0.0, 0.0, 0.0)]"/>
+                            <GoToPose name="move_to_goal_s1"/>
+                            <Open name="open_goal_s1"/>
+                            <Place name="place_s1"/>
+                            <ArmHome name="home_s1"/>
+
+                            <!-- 回収できたので再度スポット1へ移動させる -->
+                            <AlwaysFailure name="need_resume_spot1"/>
+                        </Sequence>
+                        <!-- 未検出＝無事にスポット1到着 -->
+                        <AlwaysSuccess name="arrived_spot1"/>
+                    </Fallback>
+                </Sequence>
+            </RetryUntilSuccessful>
+
+            <!-- ================= スポット2 ================= -->
+            <SetDetector name="set_green_spot2" func_name="my_dtcs.d_defective_spot2" id="None"/>
+            <RetryUntilSuccessful name="goto_spot2_with_interrupt" num_attempts="3">
+                <Sequence name="try_reach_spot2">
+                    <SetDestination name="set_spot2" value="[(2.0, 0.0, 0.0)]"/>
+
+                    <Parallel name="move_and_watch_spot2" success_count="1" failure_count="1">
+                        <GoToPose name="move_to_spot2"/>
+                        <Watch name="watch_move_spot2"/>
+                    </Parallel>
+
+                    <Fallback name="check_if_found_s2">
+                        <Sequence name="interrupt_and_pick_s2">
+                            <Watch name="confirm_green_s2"/>
+                            <GetObjFront name="get_front_s2"/>
+                            <GoToPose name="move_to_obj_s2"/>
+                            <Open name="open_s2"/>
+                            <Pick name="pick_s2"/>
+                            <ObjectLocation name="loc_s2"/>
+                            <Shift name="shift_s2" target="[0.25]"/>
+                            <Sleep name="sleep_s2" time="[3]"/>
+                            <Fit2 name="fit2_s2" distance="[0.25]"/>
+                            <Close name="close_s2"/>
+                            <PickUp name="pickup_s2"/>
+
+                            <SetDestination name="set_goal_s2" value="[(0.0, 0.0, 0.0)]"/>
+                            <GoToPose name="move_to_goal_s2"/>
+                            <Open name="open_goal_s2"/>
+                            <Place name="place_s2"/>
+                            <ArmHome name="home_s2"/>
+
+                            <AlwaysFailure name="need_resume_spot2"/>
+                        </Sequence>
+                        <AlwaysSuccess name="arrived_spot2"/>
+                    </Fallback>
+                </Sequence>
+            </RetryUntilSuccessful>
+
+            <!-- ================= スポット3 ================= -->
+            <SetDetector name="set_green_spot3" func_name="my_dtcs.d_defective_spot3" id="None"/>
+            <RetryUntilSuccessful name="goto_spot3_with_interrupt" num_attempts="3">
+                <Sequence name="try_reach_spot3">
+                    <SetDestination name="set_spot3" value="[(3.0, 0.0, 0.0)]"/>
+
+                    <Parallel name="move_and_watch_spot3" success_count="1" failure_count="1">
+                        <GoToPose name="move_to_spot3"/>
+                        <Watch name="watch_move_spot3"/>
+                    </Parallel>
+
+                    <Fallback name="check_if_found_s3">
+                        <Sequence name="interrupt_and_pick_s3">
+                            <Watch name="confirm_green_s3"/>
+                            <GetObjFront name="get_front_s3"/>
+                            <GoToPose name="move_to_obj_s3"/>
+                            <Open name="open_s3"/>
+                            <Pick name="pick_s3"/>
+                            <ObjectLocation name="loc_s3"/>
+                            <Shift name="shift_s3" target="[0.25]"/>
+                            <Sleep name="sleep_s3" time="[3]"/>
+                            <Fit2 name="fit2_s3" distance="[0.25]"/>
+                            <Close name="close_s3"/>
+                            <PickUp name="pickup_s3"/>
+
+                            <SetDestination name="set_goal_s3" value="[(0.0, 0.0, 0.0)]"/>
+                            <GoToPose name="move_to_goal_s3"/>
+                            <Open name="open_goal_s3"/>
+                            <Place name="place_s3"/>
+                            <ArmHome name="home_s3"/>
+
+                            <AlwaysFailure name="need_resume_spot3"/>
+                        </Sequence>
+                        <AlwaysSuccess name="arrived_spot3"/>
+                    </Fallback>
+                </Sequence>
+            </RetryUntilSuccessful>
+
+        </Sequence>
+    </BehaviorTree>
+</root>
