@@ -51,18 +51,54 @@ def d_orange(img):
     except TypeError:
         return None
 
+# 仕分け用の箱（RedBox・GreenBox・BlueBox）のHSV範囲。(下限, 上限) で、Hは0〜179。
+# Webots R2025a の画像で測った値で、箱は原色なのでHが赤0・緑60・青120に集まり、Sはどの照明でも168以上ある。
+# Sの下限を150まで上げているのは、空の背景がある照明で影の壁がS 100〜126の紺色になり、青と紛れるため。
+BOX_HSV = {
+    # 赤を狭くしているのは、オレンジのボール（H 4〜8）とコーラ缶（H 175〜176）を拾わないため。
+    "red":   ((179, 150, 40), (2, 255, 255)),
+    "green": ((55, 150, 40), (65, 255, 255)),
+    "blue":  ((115, 150, 40), (125, 255, 255)),
+}
+
+# 640×480の画像で約7×7画素。これより小さい塊はノイズか遠すぎて掴みに行けない物として無視する。
+MIN_AREA = 50
+
+def detect_box(img, color):
+    """BGR画像から指定した色の一番大きい塊を探し、その重心を返す。
+
+    Args:
+        img: カメラのBGR画像。
+        color: BOX_HSV のキー（"red" / "green" / "blue"）。
+
+    Returns:
+        見つかれば重心の画素座標 (x, y)、見つからなければ None。
+    """
+    lower, upper = (np.array(v) for v in BOX_HSV[color])
+    hsv_img = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    mask = inRangeWrap(hsv_img, lower, upper)
+    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(mask)
+    if n <= 1:
+        return None
+    # マスク全体の重心だと、同じ色の箱が2つ見えたときに2つの間の何もない所を狙ってしまう。
+    largest = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+    if stats[largest, cv2.CC_STAT_AREA] < MIN_AREA:
+        return None
+
+    blob = np.where(labels == largest, 255, 0).astype(np.uint8)
+    x, y, _ = calc_centroid(blob)
+    return x, y
+
 def d_red(img):
-    # d_orangeをもとに自作してください。
-    # 自作する際は、下の"pass"を消して記述すること
-    pass
+    return detect_box(img, "red")
 
 def d_blue(img):
-    # 自作する際は、下の"pass"を消して記述すること
-    pass
+    return detect_box(img, "blue")
 
 def d_green(img):
-    # 自作する際は、下の"pass"を消して記述すること
-    pass
+    return detect_box(img, "green")
 
 def d_circle(img):
     # 画像読み込み

@@ -1,0 +1,86 @@
+<root>
+    <BehaviorTree ID="test">
+    <!--巡回の処理-->
+
+    <!--ゴミを検出(色) >> 運ぶ >> ゴミ箱まで移動 >> 捨てる -->
+    <!-- 検出器に引っ掛からなかったら、グリッパーを閉めて開ける -->
+    <Selector name="trash">
+        <!--赤-->
+        <Sequence name="red">
+            <SetDetector name="set_red_detector" func_name="my_dtcs.d_red" id="None"/>
+            <Watch name="watch_red"/>
+            <!--運ぶ-->
+            <GetObjFront name="get_red_front"/>
+            <GoToPose name="move_to_red"/>
+            <ReachObj name="reach_red"/>
+            <!--Open name="open_red"/-->
+            <Pick name="pick_red"/>
+            <ObjectLocation name="red_location"/>
+            <Shift name="shift_red" target="[0.15]"/>
+            <Sleep name="sleep_red" time="[3]"/>
+            <Fit2 name="fit2_red" distance="[0.15]"/>                
+            <Close name="close_red"/>
+            <PickUp name="pick_up_red"/>
+            <ArmHome name="home_red"/>
+            <!--移動-->
+            <SetDestination name="set_point_red" value="[( , ,)]"/>
+            <GoToPose name="go_red"/>
+            <!--配置-->
+            <place name="place_red"/>
+            <ArmHome name="end_red"/>            
+        </Sequence>
+        <!--青-->
+        <Sequence name="blue">
+            <SetDetector name="set_blue_detector" func_name="my_dtcs.d_blue" id="None"/>
+            <Watch name="watch_blue"/>
+            <!--運ぶ-->
+            <GetObjFront name="get_blue_front"/>
+            <GoToPose name="move_to_blue"/>
+            <ReachObj name="reach_blue"/>
+            <!--Open name="open_blue"/-->
+            <Pick name="pick_blue"/>
+            <ObjectLocation name="blue_location"/>
+            <Shift name="shift_blue" target="[0.15]"/>
+            <Sleep name="sleep_blue" time="[3]"/>
+            <Fit2 name="fit2_blue" distance="[0.15]"/>                
+            <Close name="close_blue"/>
+            <PickUp name="pick_up_blue"/>
+            <ArmHome name="home_blue"/>
+            <!--移動-->
+            <SetDestination name="set_point_blue" value="[( , , )]"/>
+            <GoToPose name="go_blue"/>
+            <!--配置-->
+            <place name="place_blue"/>
+            <ArmHome name="end_blue"/>       
+        </Sequence>
+        <!--緑-->
+        <Sequence name="green">
+            <SetDetector name="set_green_detector" func_name="my_dtcs.d_green" id="None"/>
+            <Watch name="watch_green"/>
+            <!--運ぶ-->
+            <GetObjFront name="get_green_front"/>
+            <GoToPose name="move_to_green"/>
+            <ReachObj name="reach_green"/>
+            <!--Open name="open_green"/-->
+            <Pick name="pick_green"/>
+            <ObjectLocation name="green_location"/>
+            <Shift name="shift_green" target="[0.15]"/>
+            <Sleep name="sleep_green" time="[3]"/>
+            <Fit2 name="fit2_green" distance="[0.15]"/>                
+            <Close name="close_green"/>
+            <PickUp name="pick_up_green"/>
+            <ArmHome name="home_green"/>
+            <!--移動-->
+            <SetDestination name="set_point_green" value="[( , ,  )]"/>
+            <GoToPose name="go_green"/>
+            <!--配置-->
+            <place name="place_green"/>
+            <ArmHome name="end_green"/>       
+        </Selector>
+        <!--無反応-->
+        <Sequence name="error">
+            <close name="error_close"/>
+            <open name="error_open"/>
+        </Sequence>
+    </Selector>
+<root/>
