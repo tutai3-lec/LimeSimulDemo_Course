@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<sdf version="1.6"><model name="Rocket_Prism"><static>false</static><link name="body">
+<inertial><pose>-0.011785 0 0.02357033333 0 0 0</pose><mass>0.1</mass><inertia><ixx>4.86113640056e-05</ixx><iyy>5.55552756722e-05</iyy><izz>4.86105783333e-05</izz><ixy>-0</ixy><ixz>1.38888189167e-05</ixz><iyz>-0</iyz></inertia></inertial>
+<collision name="collision"><geometry><mesh><uri>model://Rocket_Prism/Rocket_Prism.obj</uri><scale>1 1 1</scale></mesh></geometry></collision>
+<visual name="visual"><geometry><mesh><uri>model://Rocket_Prism/Rocket_Prism.obj</uri><scale>1 1 1</scale></mesh></geometry><material><ambient>0.65 0.65 0.65 1</ambient><diffuse>0.65 0.65 0.65 1</diffuse></material></visual>
+</link></model></sdf>

@@ -1,0 +1,40 @@
+#VRML_SIM R2023b utf8
+PROTO Rocket_Cylinder [
+  field SFVec3f translation 0 0 0
+  field SFRotation rotation 0 0 1 0
+  field SFString name "Rocket_Cylinder"
+  field SFColor color 0.65 0.65 0.65
+  field SFFloat mass 0.1
+] {
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    children [
+      Pose {
+        translation 0 0 0.025
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor IS color
+              roughness 0.7
+              metalness 0
+            }
+            geometry Mesh {
+              url [ "Rocket_Cylinder.obj" ]
+            }
+          }
+        ]
+      }
+    ]
+    boundingObject Pose {
+      translation 0 0 0.025
+      rotation 0 1 0 1.57079632679
+      children [ Cylinder { radius 0.025 height 0.1 subdivision 32 } ]
+    }
+    physics Physics {
+      density -1
+      mass IS mass
+    }
+  }
+}

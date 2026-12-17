@@ -1,0 +1,39 @@
+#VRML_SIM R2023b utf8
+PROTO Rocket_Prism [
+  field SFVec3f translation 0 0 0
+  field SFRotation rotation 0 0 1 0
+  field SFString name "Rocket_Prism"
+  field SFColor color 0.65 0.65 0.65
+  field SFFloat mass 0.1
+] {
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    children [ Shape {
+      appearance PBRAppearance { baseColor IS color roughness 0.7 metalness 0 }
+      geometry Mesh { url [ "Rocket_Prism.obj" ] }
+    } ]
+    boundingObject IndexedFaceSet {
+      coord Coordinate { point [
+          -0.035355 0.025 0,
+          -0.035355 -0.025 0,
+          -0.035355 0.025 0.070711,
+          -0.035355 -0.025 0.070711,
+          0.035355 0.025 0,
+          0.035355 -0.025 0
+      ] }
+      coordIndex [
+        1 2 0 -1,
+        3 4 2 -1,
+        3 1 5 -1,
+        5 0 4 -1,
+        0 2 4 -1,
+        1 3 2 -1,
+        3 5 4 -1,
+        5 1 0 -1
+      ]
+    }
+    physics Physics { density -1 mass IS mass centerOfMass [ -0.011785 0 0.02357033333 ] }
+  }
+}

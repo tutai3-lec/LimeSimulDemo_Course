@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<sdf version="1.6"><model name="Rocket_Pyramid"><static>false</static><link name="body">
+<inertial><pose>0 0 0.02 0 0 0</pose><mass>0.1</mass><inertia><ixx>4e-05</ixx><iyy>4e-05</iyy><izz>3.2e-05</izz><ixy>-0</ixy><ixz>-0</ixz><iyz>-0</iyz></inertia></inertial>
+<collision name="collision"><geometry><mesh><uri>model://Rocket_Pyramid/Rocket_Pyramid.obj</uri><scale>1 1 1</scale></mesh></geometry></collision>
+<visual name="visual"><geometry><mesh><uri>model://Rocket_Pyramid/Rocket_Pyramid.obj</uri><scale>1 1 1</scale></mesh></geometry><material><ambient>0.65 0.65 0.65 1</ambient><diffuse>0.65 0.65 0.65 1</diffuse></material></visual>
+</link></model></sdf>

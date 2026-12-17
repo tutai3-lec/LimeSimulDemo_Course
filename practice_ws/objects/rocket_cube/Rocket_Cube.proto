@@ -1,0 +1,45 @@
+#VRML_SIM R2023b utf8
+PROTO Rocket_Cube [
+  field SFVec3f translation 0 0 0
+  field SFRotation rotation 0 0 1 0
+  field SFString name "Rocket_Cube"
+  field SFColor color 0.65 0.65 0.65
+  field SFFloat mass 0.1
+] {
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    children [ Shape {
+      appearance PBRAppearance { baseColor IS color roughness 0.7 metalness 0 }
+      geometry Mesh { url [ "Rocket_Cube.obj" ] }
+    } ]
+    boundingObject IndexedFaceSet {
+      coord Coordinate { point [
+          0.025 0.025 0.1,
+          0.025 0.025 0,
+          0.025 -0.025 0.1,
+          0.025 -0.025 0,
+          -0.025 0.025 0.1,
+          -0.025 0.025 0,
+          -0.025 -0.025 0.1,
+          -0.025 -0.025 0
+      ] }
+      coordIndex [
+        4 2 0 -1,
+        2 7 3 -1,
+        6 5 7 -1,
+        1 7 5 -1,
+        0 3 1 -1,
+        4 1 5 -1,
+        4 6 2 -1,
+        2 6 7 -1,
+        6 4 5 -1,
+        1 3 7 -1,
+        0 2 3 -1,
+        4 0 1 -1
+      ]
+    }
+    physics Physics { density -1 mass IS mass centerOfMass [ 0 0 0.05 ] }
+  }
+}

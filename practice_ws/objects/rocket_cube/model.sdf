@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<sdf version="1.6"><model name="Rocket_Cube"><static>false</static><link name="body">
+<inertial><pose>0 0 0.05 0 0 0</pose><mass>0.1</mass><inertia><ixx>0.000104166666667</ixx><iyy>0.000104166666667</iyy><izz>4.16666666667e-05</izz><ixy>-0</ixy><ixz>-0</ixz><iyz>-0</iyz></inertia></inertial>
+<collision name="collision"><geometry><mesh><uri>model://Rocket_Cube/Rocket_Cube.obj</uri><scale>1 1 1</scale></mesh></geometry></collision>
+<visual name="visual"><geometry><mesh><uri>model://Rocket_Cube/Rocket_Cube.obj</uri><scale>1 1 1</scale></mesh></geometry><material><ambient>0.65 0.65 0.65 1</ambient><diffuse>0.65 0.65 0.65 1</diffuse></material></visual>
+</link></model></sdf>
