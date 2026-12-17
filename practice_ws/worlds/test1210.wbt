@@ -1,0 +1,834 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "/root/webots_ws/src/turtlebot3_lime_webots/protos/Turtlebot3Lime.proto"
+EXTERNPROTO "/root/practice_ws/objects/OrangeBall/OrangeBall.proto"
+
+WorldInfo {
+  title "building_editor_world"
+  contactProperties [
+    ContactProperties {
+      material2 "ramp_grip"
+      coulombFriction [
+        2
+      ]
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.10437656555358114 0.9866401457628843 0.1250869910591567 1.40404761715885
+  position 4.589141533877552 -2.5711429393044676 9.562906734653676
+}
+Background {
+  skyColor [
+    0.6 0.6 0.6
+  ]
+}
+DirectionalLight {
+  direction 0.3 -0.5 -0.6
+  intensity 1.5
+}
+Solid {
+  translation 0.948071 0.752715 5.32907e-15
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.85 0.85
+        roughness 1
+        metalness 0
+      }
+      geometry Plane {
+        size 30 30
+      }
+    }
+  ]
+  name "floor"
+  boundingObject Plane {
+    size 30 30
+  }
+}
+Solid {
+  translation 4.0198 3.9967 1
+  rotation 0 0 1 3.131828
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.8 0.8 0.8
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 11.9207 0.2 2
+      }
+    }
+  ]
+  name "wall_0"
+  boundingObject Box {
+    size 11.9207 0.2 2
+  }
+}
+Solid {
+  translation 9.9455 -0.0975 1
+  rotation 0 0 1 -1.579309
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.8 0.8 0.8
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 8.0723 0.2 2
+      }
+    }
+  ]
+  name "wall_1"
+  boundingObject Box {
+    size 8.0723 0.2 2
+  }
+}
+Solid {
+  translation 3.9242 -4.0285 1
+  rotation 0 0 1 3.12406
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.8 0.8 0.8
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 11.9757 0.2 2
+      }
+    }
+  ]
+  name "wall_2"
+  boundingObject Box {
+    size 11.9757 0.2 2
+  }
+}
+Solid {
+  translation -2.0015 0.0657 1
+  rotation 0 0 1 1.555451
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.8 0.8 0.8
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 7.9794 0.2 2
+      }
+    }
+  ]
+  name "wall_3"
+  boundingObject Box {
+    size 7.9794 0.2 2
+  }
+}
+OrangeBall {
+  translation 6.9 -1.8 0.56
+  rotation 0 0 1 0.005064
+  name "obj_0_OrangeBall"
+}
+Solid {
+  translation 1.2111 -0.778 0
+  rotation 0 0 1 0.005064
+  children [
+    Transform {
+      scale 0.04 0.04 0.04
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "/root/practice_ws/objects/OpenRobotics_RoboCup_3D_Simulation_Ball/materials/textures/rcs-soccerball.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Mesh {
+            url [
+              "/root/practice_ws/objects/OpenRobotics_RoboCup_3D_Simulation_Ball/meshes/ball.dae"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+  name "obj_1_RoboCup_3D_Simulation_Ball"
+  boundingObject Box {
+    size 0.4 0.4 0.4
+  }
+}
+Solid {
+  translation 2.6706 -1.8 0.2196
+  rotation 0 1 0 -0.122173
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 4.7669 0.8 0.02
+      }
+    }
+  ]
+  name "slope_up"
+  contactMaterial "ramp_grip"
+  boundingObject Box {
+    size 4.7669 0.8 0.02
+  }
+}
+Solid {
+  translation 5.9351 -1.8 0.51
+  rotation 0 1 0 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.8 0.8 0.8
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 1.8 0.8 0.02
+      }
+    }
+  ]
+  name "slope_top"
+  contactMaterial "ramp_grip"
+  boundingObject Box {
+    size 1.8 0.8 0.02
+  }
+}
+Solid {
+  translation 8.0443 -1.8 0.1856
+  rotation 0 1 0 0.261799
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 2.5091 0.8 0.02
+      }
+    }
+  ]
+  name "slope_down"
+  contactMaterial "ramp_grip"
+  boundingObject Box {
+    size 2.5091 0.8 0.02
+  }
+}
+Solid {
+  translation 9.15 -1.8 0.0615
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.05 0.05
+        roughness 0.3
+        metalness 0.6
+      }
+      geometry Cylinder {
+        height 0.122
+        radius 0.033
+        subdivision 24
+      }
+    }
+    Pose {
+      translation 0 0 0.0605
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.85 0.88
+            roughness 0.25
+            metalness 0.9
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.031
+            subdivision 24
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.015
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.95 0.95
+            roughness 0.3
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.016
+            radius 0.0332
+            subdivision 24
+          }
+        }
+      ]
+    }
+  ]
+  name "pin_1"
+  boundingObject Cylinder {
+    height 0.122
+    radius 0.033
+  }
+  physics Physics {
+    density -1
+    mass 0.015
+  }
+}
+Solid {
+  translation 9.2453 -1.855 0.0615
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.05 0.05
+        roughness 0.3
+        metalness 0.6
+      }
+      geometry Cylinder {
+        height 0.122
+        radius 0.033
+        subdivision 24
+      }
+    }
+    Pose {
+      translation 0 0 0.0605
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.85 0.88
+            roughness 0.25
+            metalness 0.9
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.031
+            subdivision 24
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.015
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.95 0.95
+            roughness 0.3
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.016
+            radius 0.0332
+            subdivision 24
+          }
+        }
+      ]
+    }
+  ]
+  name "pin_2"
+  boundingObject Cylinder {
+    height 0.122
+    radius 0.033
+  }
+  physics Physics {
+    density -1
+    mass 0.015
+  }
+}
+Solid {
+  translation 9.2453 -1.745 0.0615
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.05 0.05
+        roughness 0.3
+        metalness 0.6
+      }
+      geometry Cylinder {
+        height 0.122
+        radius 0.033
+        subdivision 24
+      }
+    }
+    Pose {
+      translation 0 0 0.0605
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.85 0.88
+            roughness 0.25
+            metalness 0.9
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.031
+            subdivision 24
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.015
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.95 0.95
+            roughness 0.3
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.016
+            radius 0.0332
+            subdivision 24
+          }
+        }
+      ]
+    }
+  ]
+  name "pin_3"
+  boundingObject Cylinder {
+    height 0.122
+    radius 0.033
+  }
+  physics Physics {
+    density -1
+    mass 0.015
+  }
+}
+Solid {
+  translation 9.3405 -1.91 0.0615
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.05 0.05
+        roughness 0.3
+        metalness 0.6
+      }
+      geometry Cylinder {
+        height 0.122
+        radius 0.033
+        subdivision 24
+      }
+    }
+    Pose {
+      translation 0 0 0.0605
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.85 0.88
+            roughness 0.25
+            metalness 0.9
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.031
+            subdivision 24
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.015
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.95 0.95
+            roughness 0.3
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.016
+            radius 0.0332
+            subdivision 24
+          }
+        }
+      ]
+    }
+  ]
+  name "pin_4"
+  boundingObject Cylinder {
+    height 0.122
+    radius 0.033
+  }
+  physics Physics {
+    density -1
+    mass 0.015
+  }
+}
+Solid {
+  translation 9.3405 -1.8 0.0615
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.05 0.05
+        roughness 0.3
+        metalness 0.6
+      }
+      geometry Cylinder {
+        height 0.122
+        radius 0.033
+        subdivision 24
+      }
+    }
+    Pose {
+      translation 0 0 0.0605
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.85 0.88
+            roughness 0.25
+            metalness 0.9
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.031
+            subdivision 24
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.015
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.95 0.95
+            roughness 0.3
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.016
+            radius 0.0332
+            subdivision 24
+          }
+        }
+      ]
+    }
+  ]
+  name "pin_5"
+  boundingObject Cylinder {
+    height 0.122
+    radius 0.033
+  }
+  physics Physics {
+    density -1
+    mass 0.015
+  }
+}
+Solid {
+  translation 9.3405 -1.69 0.0615
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.05 0.05
+        roughness 0.3
+        metalness 0.6
+      }
+      geometry Cylinder {
+        height 0.122
+        radius 0.033
+        subdivision 24
+      }
+    }
+    Pose {
+      translation 0 0 0.0605
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.85 0.88
+            roughness 0.25
+            metalness 0.9
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.031
+            subdivision 24
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.015
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.95 0.95
+            roughness 0.3
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.016
+            radius 0.0332
+            subdivision 24
+          }
+        }
+      ]
+    }
+  ]
+  name "pin_6"
+  boundingObject Cylinder {
+    height 0.122
+    radius 0.033
+  }
+  physics Physics {
+    density -1
+    mass 0.015
+  }
+}
+Solid {
+  translation 9.4358 -1.965 0.0615
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.05 0.05
+        roughness 0.3
+        metalness 0.6
+      }
+      geometry Cylinder {
+        height 0.122
+        radius 0.033
+        subdivision 24
+      }
+    }
+    Pose {
+      translation 0 0 0.0605
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.85 0.88
+            roughness 0.25
+            metalness 0.9
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.031
+            subdivision 24
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.015
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.95 0.95
+            roughness 0.3
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.016
+            radius 0.0332
+            subdivision 24
+          }
+        }
+      ]
+    }
+  ]
+  name "pin_7"
+  boundingObject Cylinder {
+    height 0.122
+    radius 0.033
+  }
+  physics Physics {
+    density -1
+    mass 0.015
+  }
+}
+Solid {
+  translation 9.4358 -1.855 0.0615
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.05 0.05
+        roughness 0.3
+        metalness 0.6
+      }
+      geometry Cylinder {
+        height 0.122
+        radius 0.033
+        subdivision 24
+      }
+    }
+    Pose {
+      translation 0 0 0.0605
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.85 0.88
+            roughness 0.25
+            metalness 0.9
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.031
+            subdivision 24
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.015
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.95 0.95
+            roughness 0.3
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.016
+            radius 0.0332
+            subdivision 24
+          }
+        }
+      ]
+    }
+  ]
+  name "pin_8"
+  boundingObject Cylinder {
+    height 0.122
+    radius 0.033
+  }
+  physics Physics {
+    density -1
+    mass 0.015
+  }
+}
+Solid {
+  translation 9.4358 -1.745 0.0615
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.05 0.05
+        roughness 0.3
+        metalness 0.6
+      }
+      geometry Cylinder {
+        height 0.122
+        radius 0.033
+        subdivision 24
+      }
+    }
+    Pose {
+      translation 0 0 0.0605
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.85 0.88
+            roughness 0.25
+            metalness 0.9
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.031
+            subdivision 24
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.015
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.95 0.95
+            roughness 0.3
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.016
+            radius 0.0332
+            subdivision 24
+          }
+        }
+      ]
+    }
+  ]
+  name "pin_9"
+  boundingObject Cylinder {
+    height 0.122
+    radius 0.033
+  }
+  physics Physics {
+    density -1
+    mass 0.015
+  }
+}
+Solid {
+  translation 9.4358 -1.635 0.0615
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.05 0.05
+        roughness 0.3
+        metalness 0.6
+      }
+      geometry Cylinder {
+        height 0.122
+        radius 0.033
+        subdivision 24
+      }
+    }
+    Pose {
+      translation 0 0 0.0605
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.85 0.88
+            roughness 0.25
+            metalness 0.9
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.031
+            subdivision 24
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.015
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.95 0.95
+            roughness 0.3
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.016
+            radius 0.0332
+            subdivision 24
+          }
+        }
+      ]
+    }
+  ]
+  name "pin_10"
+  boundingObject Cylinder {
+    height 0.122
+    radius 0.033
+  }
+  physics Physics {
+    density -1
+    mass 0.015
+  }
+}
+Turtlebot3Lime {
+  translation -1.04105 -1.16028 0.002
+  controller "<extern>"
+  controllerArgs [
+    ""
+  ]
+}
