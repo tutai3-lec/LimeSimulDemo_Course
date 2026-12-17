@@ -1,0 +1,423 @@
+#VRML_SIM R2023b utf8
+EXTERNPROTO "/root/webots_ws/src/turtlebot3_lime_webots/protos/Turtlebot3Lime.proto"
+EXTERNPROTO "/root/practice_ws/objects/OrangeBall/OrangeBall.proto"
+
+# building_editor から書き出したワールド。
+# SDF版(building.sdf)と同一座標になるよう coordinateSystem を ENU(Z-up) に固定している。
+# 要検証: Webotsで開いて壁の位置・向きがSDF版と一致するか確認すること。
+#
+# 背景・床は Webots公式カタログの PROTO(TexturedBackground/Floor 等)ではなく、
+# あえて組み込みノード(Background/DirectionalLight/Plane)だけで組んでいる。理由は2つ:
+#   1. 無地の背景にしたい(写実的な空のPROTOは今回不要)
+#   2. PROTOを使うと EXTERNPROTO 宣言が必須になり(Webots R2022b以降)、
+#      かつ実行時にraw.githubusercontent.comへネットワーク接続が必要になる。
+#      壁・ドアと同じく、このツールの他の部分は完結性を優先しているので合わせる。
+
+WorldInfo {
+  coordinateSystem "ENU"
+  title "building_editor_world"
+}
+Viewpoint {
+  orientation -0.3 0.3 0.9 1.7
+  position -5 -5 8
+}
+Background {
+  skyColor [ 0.6 0.6 0.6 ]
+}
+DirectionalLight {
+  direction 0.3 -0.5 -0.6
+  intensity 1.5
+}
+Solid {
+  name "floor"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.85 0.85
+        roughness 1
+        metalness 0
+      }
+      geometry Plane {
+        size 25 25
+      }
+    }
+  ]
+  boundingObject Plane {
+    size 25 25
+  }
+}
+  Solid {
+    translation 3.6509 0.4581 0.5000
+    rotation 0 0 1 2.688476
+    name "wall_0"
+    children [
+      Shape {
+        appearance PBRAppearance {
+          baseColor 0.8 0.8 0.8
+          roughness 1
+          metalness 0
+        }
+        geometry Box {
+          size 7.9978 0.1000 1.0000
+        }
+      }
+    ]
+    boundingObject Box {
+      size 7.9978 0.1000 1.0000
+    }
+  }
+  Solid {
+    translation 6.3737 -3.0926 0.5000
+    rotation 0 0 1 1.119444
+    name "wall_1"
+    children [
+      Shape {
+        appearance PBRAppearance {
+          baseColor 0.8 0.8 0.8
+          roughness 1
+          metalness 0
+        }
+        geometry Box {
+          size 4.0009 0.1000 1.0000
+        }
+      }
+    ]
+    boundingObject Box {
+      size 4.0009 0.1000 1.0000
+    }
+  }
+  Solid {
+    translation -0.8170 0.4113 0.5000
+    rotation 0 0 1 1.118817
+    name "wall_2"
+    children [
+      Shape {
+        appearance PBRAppearance {
+          baseColor 0.8 0.8 0.8
+          roughness 1
+          metalness 0
+        }
+        geometry Box {
+          size 3.9961 0.1000 1.0000
+        }
+      }
+    ]
+    boundingObject Box {
+      size 3.9961 0.1000 1.0000
+    }
+  }
+  Solid {
+    translation 1.9058 -3.1394 0.5000
+    rotation 0 0 1 -0.453718
+    name "wall_3"
+    children [
+      Shape {
+        appearance PBRAppearance {
+          baseColor 0.8 0.8 0.8
+          roughness 1
+          metalness 0
+        }
+        geometry Box {
+          size 8.0003 0.1000 1.0000
+        }
+      }
+    ]
+    boundingObject Box {
+      size 8.0003 0.1000 1.0000
+    }
+  }
+
+  OrangeBall {
+    translation 2.0224 0.9517 0.0325
+    rotation 0 0 1 -6.527531
+    name "obj_0_OrangeBall"
+  }
+  OrangeBall {
+    translation 0.9471 0.8351 0.0325
+    rotation 0 0 1 -6.527531
+    name "obj_1_OrangeBall"
+  }
+  OrangeBall {
+    translation 0.5256 -2.0730 0.0325
+    rotation 0 0 1 -6.527531
+    name "obj_2_OrangeBall"
+  }
+  Solid {
+    translation 4.5712 -2.1915 -0.0000
+    rotation 0 0 1 0.000000
+    name "obj_3_Coke"
+    children [
+      Transform {
+        scale 1 1 1
+        children [
+          Shape {
+        appearance PBRAppearance {
+          baseColorMap ImageTexture {
+            url [ "/root/practice_ws/objects/OpenRobotics_Coke/materials/textures/coke.png" ]
+          }
+          roughness 1
+          metalness 0
+        }
+            geometry Mesh {
+              url [ "/root/practice_ws/objects/OpenRobotics_Coke/meshes/coke.obj" ]
+            }
+          }
+        ]
+      }
+    ]
+    boundingObject Box {
+      size 0.4 0.4 0.4
+    }
+  }
+  Solid {
+    translation 4.6335 -2.2949 -0.0000
+    rotation 0 0 1 0.000000
+    name "obj_4_Coke"
+    children [
+      Transform {
+        scale 1 1 1
+        children [
+          Shape {
+        appearance PBRAppearance {
+          baseColorMap ImageTexture {
+            url [ "/root/practice_ws/objects/OpenRobotics_Coke/materials/textures/coke.png" ]
+          }
+          roughness 1
+          metalness 0
+        }
+            geometry Mesh {
+              url [ "/root/practice_ws/objects/OpenRobotics_Coke/meshes/coke.obj" ]
+            }
+          }
+        ]
+      }
+    ]
+    boundingObject Box {
+      size 0.4 0.4 0.4
+    }
+  }
+  Solid {
+    translation 4.6782 -2.1728 -0.0000
+    rotation 0 0 1 0.000000
+    name "obj_5_Coke"
+    children [
+      Transform {
+        scale 1 1 1
+        children [
+          Shape {
+        appearance PBRAppearance {
+          baseColorMap ImageTexture {
+            url [ "/root/practice_ws/objects/OpenRobotics_Coke/materials/textures/coke.png" ]
+          }
+          roughness 1
+          metalness 0
+        }
+            geometry Mesh {
+              url [ "/root/practice_ws/objects/OpenRobotics_Coke/meshes/coke.obj" ]
+            }
+          }
+        ]
+      }
+    ]
+    boundingObject Box {
+      size 0.4 0.4 0.4
+    }
+  }
+  Solid {
+    translation 4.7369 -2.2560 -0.0000
+    rotation 0 0 1 0.000000
+    name "obj_6_Coke"
+    children [
+      Transform {
+        scale 1 1 1
+        children [
+          Shape {
+        appearance PBRAppearance {
+          baseColorMap ImageTexture {
+            url [ "/root/practice_ws/objects/OpenRobotics_Coke/materials/textures/coke.png" ]
+          }
+          roughness 1
+          metalness 0
+        }
+            geometry Mesh {
+              url [ "/root/practice_ws/objects/OpenRobotics_Coke/meshes/coke.obj" ]
+            }
+          }
+        ]
+      }
+    ]
+    boundingObject Box {
+      size 0.4 0.4 0.4
+    }
+  }
+  Solid {
+    translation 4.7081 -2.3760 -0.0000
+    rotation 0 0 1 0.000000
+    name "obj_7_Coke"
+    children [
+      Transform {
+        scale 1 1 1
+        children [
+          Shape {
+        appearance PBRAppearance {
+          baseColorMap ImageTexture {
+            url [ "/root/practice_ws/objects/OpenRobotics_Coke/materials/textures/coke.png" ]
+          }
+          roughness 1
+          metalness 0
+        }
+            geometry Mesh {
+              url [ "/root/practice_ws/objects/OpenRobotics_Coke/meshes/coke.obj" ]
+            }
+          }
+        ]
+      }
+    ]
+    boundingObject Box {
+      size 0.4 0.4 0.4
+    }
+  }
+  Solid {
+    translation 4.7898 -2.1577 -0.0000
+    rotation 0 0 1 0.000000
+    name "obj_8_Coke"
+    children [
+      Transform {
+        scale 1 1 1
+        children [
+          Shape {
+        appearance PBRAppearance {
+          baseColorMap ImageTexture {
+            url [ "/root/practice_ws/objects/OpenRobotics_Coke/materials/textures/coke.png" ]
+          }
+          roughness 1
+          metalness 0
+        }
+            geometry Mesh {
+              url [ "/root/practice_ws/objects/OpenRobotics_Coke/meshes/coke.obj" ]
+            }
+          }
+        ]
+      }
+    ]
+    boundingObject Box {
+      size 0.4 0.4 0.4
+    }
+  }
+  Solid {
+    translation 4.8005 -2.3506 -0.0000
+    rotation 0 0 1 0.000000
+    name "obj_9_Coke"
+    children [
+      Transform {
+        scale 1 1 1
+        children [
+          Shape {
+        appearance PBRAppearance {
+          baseColorMap ImageTexture {
+            url [ "/root/practice_ws/objects/OpenRobotics_Coke/materials/textures/coke.png" ]
+          }
+          roughness 1
+          metalness 0
+        }
+            geometry Mesh {
+              url [ "/root/practice_ws/objects/OpenRobotics_Coke/meshes/coke.obj" ]
+            }
+          }
+        ]
+      }
+    ]
+    boundingObject Box {
+      size 0.4 0.4 0.4
+    }
+  }
+  Solid {
+    translation 4.8479 -2.2605 -0.0000
+    rotation 0 0 1 0.000000
+    name "obj_10_Coke"
+    children [
+      Transform {
+        scale 1 1 1
+        children [
+          Shape {
+        appearance PBRAppearance {
+          baseColorMap ImageTexture {
+            url [ "/root/practice_ws/objects/OpenRobotics_Coke/materials/textures/coke.png" ]
+          }
+          roughness 1
+          metalness 0
+        }
+            geometry Mesh {
+              url [ "/root/practice_ws/objects/OpenRobotics_Coke/meshes/coke.obj" ]
+            }
+          }
+        ]
+      }
+    ]
+    boundingObject Box {
+      size 0.4 0.4 0.4
+    }
+  }
+  Solid {
+    translation 4.8887 -2.1585 -0.0000
+    rotation 0 0 1 0.000000
+    name "obj_11_Coke"
+    children [
+      Transform {
+        scale 1 1 1
+        children [
+          Shape {
+        appearance PBRAppearance {
+          baseColorMap ImageTexture {
+            url [ "/root/practice_ws/objects/OpenRobotics_Coke/materials/textures/coke.png" ]
+          }
+          roughness 1
+          metalness 0
+        }
+            geometry Mesh {
+              url [ "/root/practice_ws/objects/OpenRobotics_Coke/meshes/coke.obj" ]
+            }
+          }
+        ]
+      }
+    ]
+    boundingObject Box {
+      size 0.4 0.4 0.4
+    }
+  }
+  Solid {
+    translation 4.7614 -2.4589 -0.0000
+    rotation 0 0 1 0.000000
+    name "obj_12_Coke"
+    children [
+      Transform {
+        scale 1 1 1
+        children [
+          Shape {
+        appearance PBRAppearance {
+          baseColorMap ImageTexture {
+            url [ "/root/practice_ws/objects/OpenRobotics_Coke/materials/textures/coke.png" ]
+          }
+          roughness 1
+          metalness 0
+        }
+            geometry Mesh {
+              url [ "/root/practice_ws/objects/OpenRobotics_Coke/meshes/coke.obj" ]
+            }
+          }
+        ]
+      }
+    ]
+    boundingObject Box {
+      size 0.4 0.4 0.4
+    }
+  }
+Turtlebot3Lime {
+  translation 0.0000 0.0000 0.002
+  rotation 0 0 1 0.000000
+  controller "<extern>"
+  controllerArgs [
+    ""
+  ]
+}
+# building_editor_state:v1 eyJ2ZXJzaW9uIjoxLCJzZXR0aW5ncyI6eyJncmlkU2l6ZSI6IjEiLCJ3YWxsVGhpY2tuZXNzIjoiMC4xIiwid2FsbEhlaWdodCI6IjEuMCIsImRvb3JIZWlnaHQiOiIyLjAifSwid2FsbHMiOlt7IngxIjotMi4wMDM2NDg2MzYxMTg4NTcyLCJ5MSI6Ni45OTQzMTQ5ODA0MjYxMDEsIngyIjotMS45OTgyOTUxNTU2ODk2MDc2LCJ5MiI6LTEuMDAzNDY0MTk2NDY5NjQ3NiwidGhpY2tuZXNzIjowLjF9LHsieDEiOjEuOTk3MjEyMzc1NTQ3NTc2NCwieTEiOjcuMDA0MDQ5NzY0NDg1MjM3LCJ4MiI6LTIuMDAzNjQ4NjM2MTE4ODU3MiwieTIiOjYuOTk0MzE0OTgwNDI2MTAxLCJ0aGlja25lc3MiOjAuMX0seyJ4MSI6MS45OTc3NTQyMDY3NzIwNjgsInkxIjotMC45OTYyNDgwMDgyODg5MjI3LCJ4MiI6LTEuOTk4Mjk1MTU1Njg5NjA3NiwieTIiOi0xLjAwMzQ2NDE5NjQ2OTY0NzYsInRoaWNrbmVzcyI6MC4xfSx7IngxIjoxLjk5Nzc1NDIwNjc3MjA2OCwieTEiOi0wLjk5NjI0ODAwODI4ODkyMjcsIngyIjoxLjk5NzIxMjM3NTU0NzU3NjQsInkyIjo3LjAwNDA0OTc2NDQ4NTIzNywidGhpY2tuZXNzIjowLjF9XSwiZG9vcnMiOltdLCJvYmplY3RzIjpbeyJpZCI6MSwib3duZXIiOiJsb2NhbCIsIm5hbWUiOiJPcmFuZ2VCYWxsIiwieCI6LTEuNzMwNjgxOTk0MTQzMDI3NiwieSI6MS4zMTUyODQxNTAzNjI5MTYsInoiOjAsInlhdyI6MS43ODAyMzU4MzcwMzQyMTYsIm1lc2hQYXRoIjpudWxsLCJtZXNoVXJsIjpudWxsLCJtdGxVcmwiOm51bGwsInRleHR1cmVQYXRocyI6W10sInRleHR1cmVVcmxzIjpbXSwiZm9vdHByaW50Ijp7IndpZHRoIjowLjA2NSwiZGVwdGgiOjAuMDY1LCJoZWlnaHQiOjAuMDY1LCJ6X29mZnNldCI6MH0sImJhc2VDb2xvciI6WzAuODUsMC4yNSwwLjA1XSwic2NhbGUiOlsxLDEsMV0sImxvY2FsIjp7ImRpciI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvT3JhbmdlQmFsbCIsInNoYXBlcyI6W3sidHlwZSI6InNwaGVyZSIsInJhZGl1cyI6MC4wMzI1LCJwb3MiOlswLDAsMC4wMzI1XSwiY29sb3IiOlswLjg1LDAuMjUsMC4wNV19XSwibWFzcyI6MC4wMywic2RmX2lubmVyIjoiPGxpbmsgbmFtZT1cImJhbGxcIj5cbiAgPHBvc2U+MCAwIDAuMDMyNSAwIDAgMDwvcG9zZT5cbiAgPGluZXJ0aWFsPlxuICAgIDxtYXNzPjAuMDM8L21hc3M+XG4gICAgPGluZXJ0aWE+XG4gICAgICA8aXh4PjEuMjY4ZS0wNTwvaXh4PlxuICAgICAgPGl5eT4xLjI2OGUtMDU8L2l5eT5cbiAgICAgIDxpeno+MS4yNjhlLTA1PC9peno+XG4gICAgICA8aXh5PjA8L2l4eT5cbiAgICAgIDxpeHo+MDwvaXh6PlxuICAgICAgPGl5ej4wPC9peXo+XG4gICAgPC9pbmVydGlhPlxuICA8L2luZXJ0aWFsPlxuICA8dmlzdWFsIG5hbWU9XCJ2aXN1YWxcIj5cbiAgICA8Z2VvbWV0cnk+XG4gICAgICA8c3BoZXJlPlxuICAgICAgICA8cmFkaXVzPjAuMDMyNTwvcmFkaXVzPlxuICAgICAgPC9zcGhlcmU+XG4gICAgPC9nZW9tZXRyeT5cbiAgICA8bWF0ZXJpYWw+XG4gICAgICA8YW1iaWVudD4wLjg1IDAuMjUgMC4wNSAxPC9hbWJpZW50PlxuICAgICAgPGRpZmZ1c2U+MC44NSAwLjI1IDAuMDUgMTwvZGlmZnVzZT5cbiAgICA8L21hdGVyaWFsPlxuICA8L3Zpc3VhbD5cbiAgPGNvbGxpc2lvbiBuYW1lPVwiY29sbGlzaW9uXCI+XG4gICAgPGdlb21ldHJ5PlxuICAgICAgPHNwaGVyZT5cbiAgICAgICAgPHJhZGl1cz4wLjAzMjU8L3JhZGl1cz5cbiAgICAgIDwvc3BoZXJlPlxuICAgIDwvZ2VvbWV0cnk+XG4gIDwvY29sbGlzaW9uPlxuPC9saW5rPiIsInNkZl96X29mZnNldCI6MCwicHJvdG9fcGF0aCI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvT3JhbmdlQmFsbC9PcmFuZ2VCYWxsLnByb3RvIiwicHJvdG9fbmFtZSI6Ik9yYW5nZUJhbGwiLCJwcm90b19maWVsZHMiOlsidHJhbnNsYXRpb24iLCJyb3RhdGlvbiIsIm5hbWUiXSwicHJvdG9fel9vZmZzZXQiOjAuMDMyNX19LHsiaWQiOjIsIm93bmVyIjoibG9jYWwiLCJuYW1lIjoiT3JhbmdlQmFsbCIsIngiOi0xLjE1NDUzMjI2ODI4MDc2MjgsInkiOjAuMzk5OTM4NzA5NjAzODk2OSwieiI6MCwieWF3IjoxLjc4MDIzNTgzNzAzNDIxNiwibWVzaFBhdGgiOm51bGwsIm1lc2hVcmwiOm51bGwsIm10bFVybCI6bnVsbCwidGV4dHVyZVBhdGhzIjpbXSwidGV4dHVyZVVybHMiOltdLCJmb290cHJpbnQiOnsid2lkdGgiOjAuMDY1LCJkZXB0aCI6MC4wNjUsImhlaWdodCI6MC4wNjUsInpfb2Zmc2V0IjowfSwiYmFzZUNvbG9yIjpbMC44NSwwLjI1LDAuMDVdLCJzY2FsZSI6WzEsMSwxXSwibG9jYWwiOnsiZGlyIjoiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcmFuZ2VCYWxsIiwic2hhcGVzIjpbeyJ0eXBlIjoic3BoZXJlIiwicmFkaXVzIjowLjAzMjUsInBvcyI6WzAsMCwwLjAzMjVdLCJjb2xvciI6WzAuODUsMC4yNSwwLjA1XX1dLCJtYXNzIjowLjAzLCJzZGZfaW5uZXIiOiI8bGluayBuYW1lPVwiYmFsbFwiPlxuICA8cG9zZT4wIDAgMC4wMzI1IDAgMCAwPC9wb3NlPlxuICA8aW5lcnRpYWw+XG4gICAgPG1hc3M+MC4wMzwvbWFzcz5cbiAgICA8aW5lcnRpYT5cbiAgICAgIDxpeHg+MS4yNjhlLTA1PC9peHg+XG4gICAgICA8aXl5PjEuMjY4ZS0wNTwvaXl5PlxuICAgICAgPGl6ej4xLjI2OGUtMDU8L2l6ej5cbiAgICAgIDxpeHk+MDwvaXh5PlxuICAgICAgPGl4ej4wPC9peHo+XG4gICAgICA8aXl6PjA8L2l5ej5cbiAgICA8L2luZXJ0aWE+XG4gIDwvaW5lcnRpYWw+XG4gIDx2aXN1YWwgbmFtZT1cInZpc3VhbFwiPlxuICAgIDxnZW9tZXRyeT5cbiAgICAgIDxzcGhlcmU+XG4gICAgICAgIDxyYWRpdXM+MC4wMzI1PC9yYWRpdXM+XG4gICAgICA8L3NwaGVyZT5cbiAgICA8L2dlb21ldHJ5PlxuICAgIDxtYXRlcmlhbD5cbiAgICAgIDxhbWJpZW50PjAuODUgMC4yNSAwLjA1IDE8L2FtYmllbnQ+XG4gICAgICA8ZGlmZnVzZT4wLjg1IDAuMjUgMC4wNSAxPC9kaWZmdXNlPlxuICAgIDwvbWF0ZXJpYWw+XG4gIDwvdmlzdWFsPlxuICA8Y29sbGlzaW9uIG5hbWU9XCJjb2xsaXNpb25cIj5cbiAgICA8Z2VvbWV0cnk+XG4gICAgICA8c3BoZXJlPlxuICAgICAgICA8cmFkaXVzPjAuMDMyNTwvcmFkaXVzPlxuICAgICAgPC9zcGhlcmU+XG4gICAgPC9nZW9tZXRyeT5cbiAgPC9jb2xsaXNpb24+XG48L2xpbms+Iiwic2RmX3pfb2Zmc2V0IjowLCJwcm90b19wYXRoIjoiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcmFuZ2VCYWxsL09yYW5nZUJhbGwucHJvdG8iLCJwcm90b19uYW1lIjoiT3JhbmdlQmFsbCIsInByb3RvX2ZpZWxkcyI6WyJ0cmFuc2xhdGlvbiIsInJvdGF0aW9uIiwibmFtZSJdLCJwcm90b196X29mZnNldCI6MC4wMzI1fX0seyJpZCI6Mywib3duZXIiOiJsb2NhbCIsIm5hbWUiOiJPcmFuZ2VCYWxsIiwieCI6MS42NDM5NjUzODExMzM5OTQ3LCJ5IjoxLjI5NTk1NDM4Nzk0ODk1NDYsInoiOjAsInlhdyI6MS43ODAyMzU4MzcwMzQyMTYsIm1lc2hQYXRoIjpudWxsLCJtZXNoVXJsIjpudWxsLCJtdGxVcmwiOm51bGwsInRleHR1cmVQYXRocyI6W10sInRleHR1cmVVcmxzIjpbXSwiZm9vdHByaW50Ijp7IndpZHRoIjowLjA2NSwiZGVwdGgiOjAuMDY1LCJoZWlnaHQiOjAuMDY1LCJ6X29mZnNldCI6MH0sImJhc2VDb2xvciI6WzAuODUsMC4yNSwwLjA1XSwic2NhbGUiOlsxLDEsMV0sImxvY2FsIjp7ImRpciI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvT3JhbmdlQmFsbCIsInNoYXBlcyI6W3sidHlwZSI6InNwaGVyZSIsInJhZGl1cyI6MC4wMzI1LCJwb3MiOlswLDAsMC4wMzI1XSwiY29sb3IiOlswLjg1LDAuMjUsMC4wNV19XSwibWFzcyI6MC4wMywic2RmX2lubmVyIjoiPGxpbmsgbmFtZT1cImJhbGxcIj5cbiAgPHBvc2U+MCAwIDAuMDMyNSAwIDAgMDwvcG9zZT5cbiAgPGluZXJ0aWFsPlxuICAgIDxtYXNzPjAuMDM8L21hc3M+XG4gICAgPGluZXJ0aWE+XG4gICAgICA8aXh4PjEuMjY4ZS0wNTwvaXh4PlxuICAgICAgPGl5eT4xLjI2OGUtMDU8L2l5eT5cbiAgICAgIDxpeno+MS4yNjhlLTA1PC9peno+XG4gICAgICA8aXh5PjA8L2l4eT5cbiAgICAgIDxpeHo+MDwvaXh6PlxuICAgICAgPGl5ej4wPC9peXo+XG4gICAgPC9pbmVydGlhPlxuICA8L2luZXJ0aWFsPlxuICA8dmlzdWFsIG5hbWU9XCJ2aXN1YWxcIj5cbiAgICA8Z2VvbWV0cnk+XG4gICAgICA8c3BoZXJlPlxuICAgICAgICA8cmFkaXVzPjAuMDMyNTwvcmFkaXVzPlxuICAgICAgPC9zcGhlcmU+XG4gICAgPC9nZW9tZXRyeT5cbiAgICA8bWF0ZXJpYWw+XG4gICAgICA8YW1iaWVudD4wLjg1IDAuMjUgMC4wNSAxPC9hbWJpZW50PlxuICAgICAgPGRpZmZ1c2U+MC44NSAwLjI1IDAuMDUgMTwvZGlmZnVzZT5cbiAgICA8L21hdGVyaWFsPlxuICA8L3Zpc3VhbD5cbiAgPGNvbGxpc2lvbiBuYW1lPVwiY29sbGlzaW9uXCI+XG4gICAgPGdlb21ldHJ5PlxuICAgICAgPHNwaGVyZT5cbiAgICAgICAgPHJhZGl1cz4wLjAzMjU8L3JhZGl1cz5cbiAgICAgIDwvc3BoZXJlPlxuICAgIDwvZ2VvbWV0cnk+XG4gIDwvY29sbGlzaW9uPlxuPC9saW5rPiIsInNkZl96X29mZnNldCI6MCwicHJvdG9fcGF0aCI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvT3JhbmdlQmFsbC9PcmFuZ2VCYWxsLnByb3RvIiwicHJvdG9fbmFtZSI6Ik9yYW5nZUJhbGwiLCJwcm90b19maWVsZHMiOlsidHJhbnNsYXRpb24iLCJyb3RhdGlvbiIsIm5hbWUiXSwicHJvdG9fel9vZmZzZXQiOjAuMDMyNX19LHsiaWQiOjQsIm93bmVyIjoiT3BlblJvYm90aWNzIiwibmFtZSI6IkNva2UiLCJ4IjotMC4wMjI5MjE2MDYwNzI5MTU4MjMsInkiOjQuOTg0MDU3MDc4Nzc2MDYzLCJ6IjowLCJ5YXciOjguMzA3NzY3MjM5NDkzMDA5LCJtZXNoUGF0aCI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvT3BlblJvYm90aWNzX0Nva2UvbWVzaGVzL2Nva2Uub2JqIiwibWVzaFVybCI6Ii9vYmplY3RzL09wZW5Sb2JvdGljc19Db2tlL21lc2hlcy9jb2tlLm9iaiIsIm10bFVybCI6Ii9vYmplY3RzL09wZW5Sb2JvdGljc19Db2tlL21lc2hlcy9jb2tlLm10bCIsInRleHR1cmVQYXRocyI6WyIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19Db2tlL21hdGVyaWFscy90ZXh0dXJlcy9jb2tlLnBuZyJdLCJ0ZXh0dXJlVXJscyI6WyIvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ29rZS9tYXRlcmlhbHMvdGV4dHVyZXMvY29rZS5wbmciXSwiZm9vdHByaW50Ijp7IndpZHRoIjowLjA1OTg2LCJkZXB0aCI6MC4wNTk4NiwiaGVpZ2h0IjowLjE0NDcxOSwiel9vZmZzZXQiOi0wLjAwMDAwMX0sImJhc2VDb2xvciI6bnVsbCwic2NhbGUiOlsxLDEsMV0sImxvY2FsIjpudWxsfSx7ImlkIjo1LCJvd25lciI6Ik9wZW5Sb2JvdGljcyIsIm5hbWUiOiJDb2tlIiwieCI6MC4wNDI3MTc3MTQ4MDA0NTQ0NiwieSI6NS4wODU0MDExMTA3NDk1NDEsInoiOjAsInlhdyI6OC4zMDc3NjcyMzk0OTMwMDksIm1lc2hQYXRoIjoiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ29rZS9tZXNoZXMvY29rZS5vYmoiLCJtZXNoVXJsIjoiL29iamVjdHMvT3BlblJvYm90aWNzX0Nva2UvbWVzaGVzL2Nva2Uub2JqIiwibXRsVXJsIjoiL29iamVjdHMvT3BlblJvYm90aWNzX0Nva2UvbWVzaGVzL2Nva2UubXRsIiwidGV4dHVyZVBhdGhzIjpbIi9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvT3BlblJvYm90aWNzX0Nva2UvbWF0ZXJpYWxzL3RleHR1cmVzL2Nva2UucG5nIl0sInRleHR1cmVVcmxzIjpbIi9vYmplY3RzL09wZW5Sb2JvdGljc19Db2tlL21hdGVyaWFscy90ZXh0dXJlcy9jb2tlLnBuZyJdLCJmb290cHJpbnQiOnsid2lkdGgiOjAuMDU5ODYsImRlcHRoIjowLjA1OTg2LCJoZWlnaHQiOjAuMTQ0NzE5LCJ6X29mZnNldCI6LTAuMDAwMDAxfSwiYmFzZUNvbG9yIjpudWxsLCJzY2FsZSI6WzEsMSwxXSwibG9jYWwiOm51bGx9LHsiaWQiOjYsIm93bmVyIjoiT3BlblJvYm90aWNzIiwibmFtZSI6IkNva2UiLCJ4IjotMC4wODY2OTc3NzgwODU2MzUzLCJ5Ijo1LjA3MjAxMzMwMTE0MDYzNSwieiI6MCwieWF3Ijo4LjMwNzc2NzIzOTQ5MzAwOSwibWVzaFBhdGgiOiIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19Db2tlL21lc2hlcy9jb2tlLm9iaiIsIm1lc2hVcmwiOiIvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ29rZS9tZXNoZXMvY29rZS5vYmoiLCJtdGxVcmwiOiIvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ29rZS9tZXNoZXMvY29rZS5tdGwiLCJ0ZXh0dXJlUGF0aHMiOlsiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ29rZS9tYXRlcmlhbHMvdGV4dHVyZXMvY29rZS5wbmciXSwidGV4dHVyZVVybHMiOlsiL29iamVjdHMvT3BlblJvYm90aWNzX0Nva2UvbWF0ZXJpYWxzL3RleHR1cmVzL2Nva2UucG5nIl0sImZvb3RwcmludCI6eyJ3aWR0aCI6MC4wNTk4NiwiZGVwdGgiOjAuMDU5ODYsImhlaWdodCI6MC4xNDQ3MTksInpfb2Zmc2V0IjotMC4wMDAwMDF9LCJiYXNlQ29sb3IiOm51bGwsInNjYWxlIjpbMSwxLDFdLCJsb2NhbCI6bnVsbH0seyJpZCI6Nywib3duZXIiOiJPcGVuUm9ib3RpY3MiLCJuYW1lIjoiQ29rZSIsIngiOi0wLjAzNzYwOTE0Mjg1Mjk4MDU2NiwieSI6NS4xNjEyNjUzNjUyMDAwMDcsInoiOjAsInlhdyI6OC4zMDc3NjcyMzk0OTMwMDksIm1lc2hQYXRoIjoiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ29rZS9tZXNoZXMvY29rZS5vYmoiLCJtZXNoVXJsIjoiL29iamVjdHMvT3BlblJvYm90aWNzX0Nva2UvbWVzaGVzL2Nva2Uub2JqIiwibXRsVXJsIjoiL29iamVjdHMvT3BlblJvYm90aWNzX0Nva2UvbWVzaGVzL2Nva2UubXRsIiwidGV4dHVyZVBhdGhzIjpbIi9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvT3BlblJvYm90aWNzX0Nva2UvbWF0ZXJpYWxzL3RleHR1cmVzL2Nva2UucG5nIl0sInRleHR1cmVVcmxzIjpbIi9vYmplY3RzL09wZW5Sb2JvdGljc19Db2tlL21hdGVyaWFscy90ZXh0dXJlcy9jb2tlLnBuZyJdLCJmb290cHJpbnQiOnsid2lkdGgiOjAuMDU5ODYsImRlcHRoIjowLjA1OTg2LCJoZWlnaHQiOjAuMTQ0NzE5LCJ6X29mZnNldCI6LTAuMDAwMDAxfSwiYmFzZUNvbG9yIjpudWxsLCJzY2FsZSI6WzEsMSwxXSwibG9jYWwiOm51bGx9LHsiaWQiOjgsIm93bmVyIjoiT3BlblJvYm90aWNzIiwibmFtZSI6IkNva2UiLCJ4IjowLjA4Mjg4MTE0MzYyNzE3MTk0LCJ5Ijo1LjE4ODA0MDk4NDQxNzgxOSwieiI6MCwieWF3Ijo4LjMwNzc2NzIzOTQ5MzAwOSwibWVzaFBhdGgiOiIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19Db2tlL21lc2hlcy9jb2tlLm9iaiIsIm1lc2hVcmwiOiIvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ29rZS9tZXNoZXMvY29rZS5vYmoiLCJtdGxVcmwiOiIvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ29rZS9tZXNoZXMvY29rZS5tdGwiLCJ0ZXh0dXJlUGF0aHMiOlsiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ29rZS9tYXRlcmlhbHMvdGV4dHVyZXMvY29rZS5wbmciXSwidGV4dHVyZVVybHMiOlsiL29iamVjdHMvT3BlblJvYm90aWNzX0Nva2UvbWF0ZXJpYWxzL3RleHR1cmVzL2Nva2UucG5nIl0sImZvb3RwcmludCI6eyJ3aWR0aCI6MC4wNTk4NiwiZGVwdGgiOjAuMDU5ODYsImhlaWdodCI6MC4xNDQ3MTksInpfb2Zmc2V0IjotMC4wMDAwMDF9LCJiYXNlQ29sb3IiOm51bGwsInNjYWxlIjpbMSwxLDFdLCJsb2NhbCI6bnVsbH0seyJpZCI6OSwib3duZXIiOiJPcGVuUm9ib3RpY3MiLCJuYW1lIjoiQ29rZSIsIngiOi0wLjE0OTE3NDIyMjkyNzE5NTg0LCJ5Ijo1LjE2NTcyNzk2ODQwMjk3NiwieiI6MCwieWF3Ijo4LjMwNzc2NzIzOTQ5MzAwOSwibWVzaFBhdGgiOiIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19Db2tlL21lc2hlcy9jb2tlLm9iaiIsIm1lc2hVcmwiOiIvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ29rZS9tZXNoZXMvY29rZS5vYmoiLCJtdGxVcmwiOiIvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ29rZS9tZXNoZXMvY29rZS5tdGwiLCJ0ZXh0dXJlUGF0aHMiOlsiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ29rZS9tYXRlcmlhbHMvdGV4dHVyZXMvY29rZS5wbmciXSwidGV4dHVyZVVybHMiOlsiL29iamVjdHMvT3BlblJvYm90aWNzX0Nva2UvbWF0ZXJpYWxzL3RleHR1cmVzL2Nva2UucG5nIl0sImZvb3RwcmludCI6eyJ3aWR0aCI6MC4wNTk4NiwiZGVwdGgiOjAuMDU5ODYsImhlaWdodCI6MC4xNDQ3MTksInpfb2Zmc2V0IjotMC4wMDAwMDF9LCJiYXNlQ29sb3IiOm51bGwsInNjYWxlIjpbMSwxLDFdLCJsb2NhbCI6bnVsbH0seyJpZCI6MTAsIm93bmVyIjoiT3BlblJvYm90aWNzIiwibmFtZSI6IkNva2UiLCJ4IjowLjAxOTQ3OTQ5MjM3OTY3NDE2OCwieSI6NS4yNTk5MDUyMzg4NjgyODcsInoiOjAsInlhdyI6OC4zMDc3NjcyMzk0OTMwMDksIm1lc2hQYXRoIjoiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ29rZS9tZXNoZXMvY29rZS5vYmoiLCJtZXNoVXJsIjoiL29iamVjdHMvT3BlblJvYm90aWNzX0Nva2UvbWVzaGVzL2Nva2Uub2JqIiwibXRsVXJsIjoiL29iamVjdHMvT3BlblJvYm90aWNzX0Nva2UvbWVzaGVzL2Nva2UubXRsIiwidGV4dHVyZVBhdGhzIjpbIi9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvT3BlblJvYm90aWNzX0Nva2UvbWF0ZXJpYWxzL3RleHR1cmVzL2Nva2UucG5nIl0sInRleHR1cmVVcmxzIjpbIi9vYmplY3RzL09wZW5Sb2JvdGljc19Db2tlL21hdGVyaWFscy90ZXh0dXJlcy9jb2tlLnBuZyJdLCJmb290cHJpbnQiOnsid2lkdGgiOjAuMDU5ODYsImRlcHRoIjowLjA1OTg2LCJoZWlnaHQiOjAuMTQ0NzE5LCJ6X29mZnNldCI6LTAuMDAwMDAxfSwiYmFzZUNvbG9yIjpudWxsLCJzY2FsZSI6WzEsMSwxXSwibG9jYWwiOm51bGx9LHsiaWQiOjExLCJvd25lciI6Ik9wZW5Sb2JvdGljcyIsIm5hbWUiOiJDb2tlIiwieCI6LTAuMDgyMjM1MTc0ODgyNjY2NjgsInkiOjUuMjYyOTgwMDMyNDYyMzQ4LCJ6IjowLCJ5YXciOjguMzA3NzY3MjM5NDkzMDA5LCJtZXNoUGF0aCI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvT3BlblJvYm90aWNzX0Nva2UvbWVzaGVzL2Nva2Uub2JqIiwibWVzaFVybCI6Ii9vYmplY3RzL09wZW5Sb2JvdGljc19Db2tlL21lc2hlcy9jb2tlLm9iaiIsIm10bFVybCI6Ii9vYmplY3RzL09wZW5Sb2JvdGljc19Db2tlL21lc2hlcy9jb2tlLm10bCIsInRleHR1cmVQYXRocyI6WyIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19Db2tlL21hdGVyaWFscy90ZXh0dXJlcy9jb2tlLnBuZyJdLCJ0ZXh0dXJlVXJscyI6WyIvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ29rZS9tYXRlcmlhbHMvdGV4dHVyZXMvY29rZS5wbmciXSwiZm9vdHByaW50Ijp7IndpZHRoIjowLjA1OTg2LCJkZXB0aCI6MC4wNTk4NiwiaGVpZ2h0IjowLjE0NDcxOSwiel9vZmZzZXQiOi0wLjAwMDAwMX0sImJhc2VDb2xvciI6bnVsbCwic2NhbGUiOlsxLDEsMV0sImxvY2FsIjpudWxsfSx7ImlkIjoxMiwib3duZXIiOiJPcGVuUm9ib3RpY3MiLCJuYW1lIjoiQ29rZSIsIngiOi0wLjE5MTgwMDI1NDk1Njg4MTk3LCJ5Ijo1LjI1NDk4MDAzMjQ2MjM0OSwieiI6MCwieWF3Ijo4LjMwNzc2NzIzOTQ5MzAwOSwibWVzaFBhdGgiOiIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19Db2tlL21lc2hlcy9jb2tlLm9iaiIsIm1lc2hVcmwiOiIvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ29rZS9tZXNoZXMvY29rZS5vYmoiLCJtdGxVcmwiOiIvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ29rZS9tZXNoZXMvY29rZS5tdGwiLCJ0ZXh0dXJlUGF0aHMiOlsiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ29rZS9tYXRlcmlhbHMvdGV4dHVyZXMvY29rZS5wbmciXSwidGV4dHVyZVVybHMiOlsiL29iamVjdHMvT3BlblJvYm90aWNzX0Nva2UvbWF0ZXJpYWxzL3RleHR1cmVzL2Nva2UucG5nIl0sImZvb3RwcmludCI6eyJ3aWR0aCI6MC4wNTk4NiwiZGVwdGgiOjAuMDU5ODYsImhlaWdodCI6MC4xNDQ3MTksInpfb2Zmc2V0IjotMC4wMDAwMDF9LCJiYXNlQ29sb3IiOm51bGwsInNjYWxlIjpbMSwxLDFdLCJsb2NhbCI6bnVsbH0seyJpZCI6MTMsIm93bmVyIjoiT3BlblJvYm90aWNzIiwibmFtZSI6IkNva2UiLCJ4IjowLjEzMzk2OTc3ODg1OTgyNjcsInkiOjUuMjcyMjE4MjU0ODgzMTI5LCJ6IjowLCJ5YXciOjguMzA3NzY3MjM5NDkzMDA5LCJtZXNoUGF0aCI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvT3BlblJvYm90aWNzX0Nva2UvbWVzaGVzL2Nva2Uub2JqIiwibWVzaFVybCI6Ii9vYmplY3RzL09wZW5Sb2JvdGljc19Db2tlL21lc2hlcy9jb2tlLm9iaiIsIm10bFVybCI6Ii9vYmplY3RzL09wZW5Sb2JvdGljc19Db2tlL21lc2hlcy9jb2tlLm10bCIsInRleHR1cmVQYXRocyI6WyIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19Db2tlL21hdGVyaWFscy90ZXh0dXJlcy9jb2tlLnBuZyJdLCJ0ZXh0dXJlVXJscyI6WyIvb2JqZWN0cy9PcGVuUm9ib3RpY3NfQ29rZS9tYXRlcmlhbHMvdGV4dHVyZXMvY29rZS5wbmciXSwiZm9vdHByaW50Ijp7IndpZHRoIjowLjA1OTg2LCJkZXB0aCI6MC4wNTk4NiwiaGVpZ2h0IjowLjE0NDcxOSwiel9vZmZzZXQiOi0wLjAwMDAwMX0sImJhc2VDb2xvciI6bnVsbCwic2NhbGUiOlsxLDEsMV0sImxvY2FsIjpudWxsfV0sInJvYm90UG9zZSI6eyJ4IjowLjAxMTIyNjQ5MjA4MjgyMjIyNiwieSI6LTAuMDg1MjAyODgwODg5MzM1NDcsInlhdyI6OC4zMDc3NjcyMzk0OTMwMDl9fQ==
