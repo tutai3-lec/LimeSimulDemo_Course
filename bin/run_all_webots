@@ -2,10 +2,17 @@
 
 # 使用例："run_all_webots --world my_world.wbt --map /path/to/custom_map.yaml"
 # デフォルトはローカルモード。サーバー(vglrun)で使う場合は --server または --mode server を指定すること
+# Webotsのストリーミングを使う場合は --stream (w3d) または --stream-mode w3d|mjpeg を指定すること
+#   コンテナは docker-compose.webstreaming.yaml を重ねて起動しておくこと (ポート公開と llvmpipe の指定)
+#   ブラウザから http://localhost:1234/index.html (ポートは --stream-port で変更可) を開く
+#   ストリーミング時はWebots本体のウィンドウを出さない。出す場合は --gui を指定すること
 
 MODE="local"
 WORLD_FILE="sim_house.wbt"
 MAP_FILE="$HOME/practice_ws/maps/sim_house_world.yaml"
+STREAM=""
+STREAM_PORT="1234"
+GUI="false"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -25,8 +32,24 @@ while [[ $# -gt 0 ]]; do
       MAP_FILE="$2"
       shift 2
       ;;
+    --stream)
+      STREAM="w3d"
+      shift
+      ;;
+    --stream-mode)
+      STREAM="$2"
+      shift 2
+      ;;
+    --stream-port)
+      STREAM_PORT="$2"
+      shift 2
+      ;;
+    --gui)
+      GUI="true"
+      shift
+      ;;
     -h|--help)
-      echo "Usage: $0 [--server | --mode local|server] [--world WORLD_FILE] [--map MAP_FILE]"
+      echo "Usage: $0 [--server | --mode local|server] [--world WORLD_FILE] [--map MAP_FILE] [--stream | --stream-mode w3d|mjpeg] [--stream-port PORT] [--gui]"
       echo "  default mode: local"
       exit 0
       ;;
@@ -55,7 +78,13 @@ esac
 source ~/turtlebot3_ws/install/setup.bash
 source ~/webots_ws/install/setup.bash
 
-$VGL ros2 launch turtlebot3_lime_webots robot_launch.py world:="$WORLD_FILE" &
+if [ -n "$STREAM" ]; then
+  echo "streaming: $STREAM (http://localhost:$STREAM_PORT/index.html, gui: $GUI)"
+  WEBOTS_STREAM="$STREAM" WEBOTS_PORT="$STREAM_PORT" \
+    $VGL ros2 launch ~/bin/webots_stream_launch.py world:="$WORLD_FILE" gui:="$GUI" &
+else
+  $VGL ros2 launch turtlebot3_lime_webots robot_launch.py world:="$WORLD_FILE" &
+fi
 sleep 5
 $VGL ros2 launch turtlebot3_lime_moveit_config servo.launch.py use_sim:=true &
 sleep 1
