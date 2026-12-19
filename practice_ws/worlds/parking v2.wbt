@@ -1,0 +1,218 @@
+#VRML_SIM R2023b utf8
+EXTERNPROTO "/root/webots_ws/src/turtlebot3_lime_webots/protos/Turtlebot3Lime.proto"
+
+# building_editor から書き出したワールド。
+# SDF版(building.sdf)と同一座標になるよう coordinateSystem を ENU(Z-up) に固定している。
+# 要検証: Webotsで開いて壁の位置・向きがSDF版と一致するか確認すること。
+#
+# 背景・床は Webots公式カタログの PROTO(TexturedBackground/Floor 等)ではなく、
+# あえて組み込みノード(Background/DirectionalLight/Plane)だけで組んでいる。理由は2つ:
+#   1. 無地の背景にしたい(写実的な空のPROTOは今回不要)
+#   2. PROTOを使うと EXTERNPROTO 宣言が必須になり(Webots R2022b以降)、
+#      かつ実行時にraw.githubusercontent.comへネットワーク接続が必要になる。
+#      壁・ドアと同じく、このツールの他の部分は完結性を優先しているので合わせる。
+
+WorldInfo {
+  coordinateSystem "ENU"
+  title "building_editor_world"
+}
+Viewpoint {
+  orientation -0.3 0.3 0.9 1.7
+  position -5 -5 8
+}
+Background {
+  skyColor [ 0.6 0.6 0.6 ]
+}
+DirectionalLight {
+  direction 0.3 -0.5 -0.6
+  intensity 1.5
+}
+Solid {
+  name "floor"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.85 0.85
+        roughness 1
+        metalness 0
+      }
+      geometry Plane {
+        size 28 28
+      }
+    }
+  ]
+  boundingObject Plane {
+    size 28 28
+  }
+}
+  Solid {
+    translation 8.4951 -0.4060 0.5000
+    rotation 0 0 1 1.568315
+    name "wall_0"
+    children [
+      Shape {
+        appearance PBRAppearance {
+          baseColor 0.8 0.8 0.8
+          roughness 1
+          metalness 0
+        }
+        geometry Box {
+          size 12.1187 0.1000 1.0000
+        }
+      }
+    ]
+    boundingObject Box {
+      size 12.1187 0.1000 1.0000
+    }
+  }
+  Solid {
+    translation 4.0145 5.6233 0.5000
+    rotation 0 0 1 0.006689
+    name "wall_1"
+    children [
+      Shape {
+        appearance PBRAppearance {
+          baseColor 0.8 0.8 0.8
+          roughness 1
+          metalness 0
+        }
+        geometry Box {
+          size 8.9915 0.1000 1.0000
+        }
+      }
+    ]
+    boundingObject Box {
+      size 8.9915 0.1000 1.0000
+    }
+  }
+  Solid {
+    translation 4.0295 -6.4653 0.5000
+    rotation 0 0 1 0.000000
+    name "wall_2"
+    children [
+      Shape {
+        appearance PBRAppearance {
+          baseColor 0.8 0.8 0.8
+          roughness 1
+          metalness 0
+        }
+        geometry Box {
+          size 8.9011 0.1000 1.0000
+        }
+      }
+    ]
+    boundingObject Box {
+      size 8.9011 0.1000 1.0000
+    }
+  }
+  Solid {
+    translation -0.4511 -0.4360 0.5000
+    rotation 0 0 1 -1.565809
+    name "wall_3"
+    children [
+      Shape {
+        appearance PBRAppearance {
+          baseColor 0.8 0.8 0.8
+          roughness 1
+          metalness 0
+        }
+        geometry Box {
+          size 12.0587 0.1000 1.0000
+        }
+      }
+    ]
+    boundingObject Box {
+      size 12.0587 0.1000 1.0000
+    }
+  }
+
+  Solid {
+    translation 7.0667 3.1274 0.0113
+    rotation 0 0 1 0.000000
+    name "obj_0_Hatchback_red"
+    children [
+      Transform {
+        scale 0.0254 0.0254 0.0254
+        children [
+          Shape {
+        appearance PBRAppearance {
+          baseColorMap ImageTexture {
+            url [ "/root/practice_ws/objects/OpenRobotics_Hatchback_red/materials/textures/hatchback.png" ]
+          }
+          roughness 1
+          metalness 0
+        }
+            geometry Mesh {
+              url [ "/root/practice_ws/objects/OpenRobotics_Hatchback_red/meshes/hatchback.obj" ]
+            }
+          }
+        ]
+      }
+    ]
+    boundingObject Box {
+      size 0.4 0.4 0.4
+    }
+  }
+  Solid {
+    translation 7.0066 -3.3680 0.0065
+    rotation 0 0 1 0.000000
+    name "obj_1_Prius_Hybrid"
+    children [
+      Transform {
+        scale 0.01 0.01 0.01
+        children [
+          Shape {
+        appearance PBRAppearance {
+          baseColorMap ImageTexture {
+            url [ "/root/practice_ws/objects/OpenRobotics_Prius_Hybrid/materials/textures/Hybrid.png" ]
+          }
+          roughness 1
+          metalness 0
+        }
+            geometry Mesh {
+              url [ "/root/practice_ws/objects/OpenRobotics_Prius_Hybrid/meshes/Hybrid.obj" ]
+            }
+          }
+        ]
+      }
+    ]
+    boundingObject Box {
+      size 0.4 0.4 0.4
+    }
+  }
+  Solid {
+    translation 2.9770 -0.1804 0.0000
+    rotation 0 0 1 0.000000
+    name "obj_2_Construction_Cone"
+    children [
+      Transform {
+        scale 10 10 10
+        children [
+          Shape {
+        appearance PBRAppearance {
+          baseColorMap ImageTexture {
+            url [ "/root/practice_ws/objects/OpenRobotics_Construction_Cone/materials/textures/Construction_Cone_Diffuse.png" ]
+          }
+          roughness 1
+          metalness 0
+        }
+            geometry Mesh {
+              url [ "/root/practice_ws/objects/OpenRobotics_Construction_Cone/meshes/construction_cone.dae" ]
+            }
+          }
+        ]
+      }
+    ]
+    boundingObject Box {
+      size 0.4 0.4 0.4
+    }
+  }
+Turtlebot3Lime {
+  translation 0.0000 0.0000 0.002
+  rotation 0 0 1 0.000000
+  controller "<extern>"
+  controllerArgs [
+    ""
+  ]
+}
+# building_editor_state:v1 eyJ2ZXJzaW9uIjoxLCJzZXR0aW5ncyI6eyJncmlkU2l6ZSI6IjEiLCJ3YWxsVGhpY2tuZXNzIjoiMC4xIiwid2FsbEhlaWdodCI6IjEuMCIsImRvb3JIZWlnaHQiOiIyLjAifSwid2FsbHMiOlt7IngxIjo0Ljk0ODg5MzI3Njg4MzE2NCwieTEiOi01Ljk5MDgyODU0MDU1NjU1NCwieDIiOjQuOTc4OTY0NDQyNTg5NzczLCJ5MiI6Ni4xMjc4NTEyMzkyMDY3ODUsInRoaWNrbmVzcyI6MC4xfSx7IngxIjotNC4wMTIzMTQxMDM2ODYyNTIsInkxIjo2LjA2NzcwODkwNzc5MzU2NywieDIiOjQuOTc4OTY0NDQyNTg5NzczLCJ5MiI6Ni4xMjc4NTEyMzkyMDY3ODUsInRoaWNrbmVzcyI6MC4xfSx7IngxIjotMy45NTIxNzE3NzIyNzMwMzQ3LCJ5MSI6LTUuOTkwODI4NTQwNTU2NTU0LCJ4MiI6NC45NDg4OTMyNzY4ODMxNjQsInkyIjotNS45OTA4Mjg1NDA1NTY1NTQsInRoaWNrbmVzcyI6MC4xfSx7IngxIjotNC4wMTIzMTQxMDM2ODYyNTIsInkxIjo2LjA2NzcwODkwNzc5MzU2NywieDIiOi0zLjk1MjE3MTc3MjI3MzAzNDcsInkyIjotNS45OTA4Mjg1NDA1NTY1NTQsInRoaWNrbmVzcyI6MC4xfV0sImRvb3JzIjpbXSwib2JqZWN0cyI6W3siaWQiOjEsIm93bmVyIjoiT3BlblJvYm90aWNzIiwibmFtZSI6IkhhdGNoYmFjayByZWQiLCJ4IjozLjUzNTU0ODQ4ODY3MjU1MTcsInkiOjMuNjAxODczMzE5ODUxNjQ3MywieiI6MCwieWF3IjowLCJtZXNoUGF0aCI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvT3BlblJvYm90aWNzX0hhdGNoYmFja19yZWQvbWVzaGVzL2hhdGNoYmFjay5vYmoiLCJtZXNoVXJsIjoiL29iamVjdHMvT3BlblJvYm90aWNzX0hhdGNoYmFja19yZWQvbWVzaGVzL2hhdGNoYmFjay5vYmoiLCJtdGxVcmwiOiIvb2JqZWN0cy9PcGVuUm9ib3RpY3NfSGF0Y2hiYWNrX3JlZC9tZXNoZXMvaGF0Y2hiYWNrLm10bCIsInRleHR1cmVQYXRocyI6WyIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19IYXRjaGJhY2tfcmVkL21hdGVyaWFscy90ZXh0dXJlcy9oYXRjaGJhY2sucG5nIl0sInRleHR1cmVVcmxzIjpbIi9vYmplY3RzL09wZW5Sb2JvdGljc19IYXRjaGJhY2tfcmVkL21hdGVyaWFscy90ZXh0dXJlcy9oYXRjaGJhY2sucG5nIl0sImZvb3RwcmludCI6eyJ3aWR0aCI6Mi4xNDA0NjMwOCwiZGVwdGgiOjQuMDAxMTAxOTgsImhlaWdodCI6MS41Njc4OTM3NCwiel9vZmZzZXQiOjAuMDExMzQxMX0sImJhc2VDb2xvciI6bnVsbCwic2NhbGUiOlswLjAyNTQsMC4wMjU0LDAuMDI1NF0sImxvY2FsIjpudWxsfSx7ImlkIjoyLCJvd25lciI6Ik9wZW5Sb2JvdGljcyIsIm5hbWUiOiJQcml1cyBIeWJyaWQiLCJ4IjozLjQ3NTQwNjE1NzI1OTMzNDQsInkiOi0yLjg5MzQ5ODQ3Mjc3NTg0OTMsInoiOjAsInlhdyI6MCwibWVzaFBhdGgiOiIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19Qcml1c19IeWJyaWQvbWVzaGVzL0h5YnJpZC5vYmoiLCJtZXNoVXJsIjoiL29iamVjdHMvT3BlblJvYm90aWNzX1ByaXVzX0h5YnJpZC9tZXNoZXMvSHlicmlkLm9iaiIsIm10bFVybCI6Ii9vYmplY3RzL09wZW5Sb2JvdGljc19Qcml1c19IeWJyaWQvbWVzaGVzL0h5YnJpZC5tdGwiLCJ0ZXh0dXJlUGF0aHMiOlsiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfUHJpdXNfSHlicmlkL21hdGVyaWFscy90ZXh0dXJlcy9IeWJyaWQucG5nIiwiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfUHJpdXNfSHlicmlkL21hdGVyaWFscy90ZXh0dXJlcy9IeWJyaWRfSW50ZXJpb3IucG5nIiwiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9PcGVuUm9ib3RpY3NfUHJpdXNfSHlicmlkL21hdGVyaWFscy90ZXh0dXJlcy9XaGVlbHMzLnBuZyJdLCJ0ZXh0dXJlVXJscyI6WyIvb2JqZWN0cy9PcGVuUm9ib3RpY3NfUHJpdXNfSHlicmlkL21hdGVyaWFscy90ZXh0dXJlcy9IeWJyaWQucG5nIiwiL29iamVjdHMvT3BlblJvYm90aWNzX1ByaXVzX0h5YnJpZC9tYXRlcmlhbHMvdGV4dHVyZXMvSHlicmlkX0ludGVyaW9yLnBuZyIsIi9vYmplY3RzL09wZW5Sb2JvdGljc19Qcml1c19IeWJyaWQvbWF0ZXJpYWxzL3RleHR1cmVzL1doZWVsczMucG5nIl0sImZvb3RwcmludCI6eyJ3aWR0aCI6Mi4wMTIzNDIsImRlcHRoIjo0LjYxODI4OSwiaGVpZ2h0IjoxLjUzNjk1NjAwMDAwMDAwMDIsInpfb2Zmc2V0IjowLjAwNjUxNjk5OTk5OTk5OTk5OX0sImJhc2VDb2xvciI6bnVsbCwic2NhbGUiOlswLjAxLDAuMDEsMC4wMV0sImxvY2FsIjpudWxsfSx7ImlkIjozLCJvd25lciI6Ik9wZW5Sb2JvdGljcyIsIm5hbWUiOiJDb25zdHJ1Y3Rpb24gQ29uZSIsIngiOi0wLjU1NDEzMDA0NzQyNjI0MjMsInkiOjAuMjk0MDQ1MDkyMTI0NjgxOCwieiI6MCwieWF3IjowLCJtZXNoUGF0aCI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvT3BlblJvYm90aWNzX0NvbnN0cnVjdGlvbl9Db25lL21lc2hlcy9jb25zdHJ1Y3Rpb25fY29uZS5kYWUiLCJtZXNoVXJsIjoiL29iamVjdHMvT3BlblJvYm90aWNzX0NvbnN0cnVjdGlvbl9Db25lL21lc2hlcy9jb25zdHJ1Y3Rpb25fY29uZS5kYWUiLCJtdGxVcmwiOm51bGwsInRleHR1cmVQYXRocyI6WyIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL09wZW5Sb2JvdGljc19Db25zdHJ1Y3Rpb25fQ29uZS9tYXRlcmlhbHMvdGV4dHVyZXMvQ29uc3RydWN0aW9uX0NvbmVfRGlmZnVzZS5wbmciXSwidGV4dHVyZVVybHMiOlsiL29iamVjdHMvT3BlblJvYm90aWNzX0NvbnN0cnVjdGlvbl9Db25lL21hdGVyaWFscy90ZXh0dXJlcy9Db25zdHJ1Y3Rpb25fQ29uZV9EaWZmdXNlLnBuZyJdLCJmb290cHJpbnQiOnsid2lkdGgiOjAuNTAyOTE5OTk5OTk5OTk5OSwiZGVwdGgiOjAuNTAyOTE5OTk5OTk5OTk5OX0sImJhc2VDb2xvciI6bnVsbCwic2NhbGUiOlsxMCwxMCwxMF0sImxvY2FsIjpudWxsfV0sInJvYm90UG9zZSI6eyJ4IjotMy41MzExNzU0NTIzODA1MTIsInkiOjAuNDc0NDcyMDg2MzY0MzM0MiwieWF3IjowfX0=

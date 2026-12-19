@@ -24,7 +24,7 @@ PROTO BlueBox [
               metalness 0
             }
             geometry Box {
-              size 0.04 0.04 0.04
+              size 0.50 0.50 0.50
             }
           }
         ]
@@ -34,7 +34,7 @@ PROTO BlueBox [
       translation 0 0 0.02
       children [
         Box {
-          size 0.04 0.04 0.04
+          size 0.50 0.50 0.50
         }
       ]
     }
